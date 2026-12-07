@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -57,9 +58,12 @@ $('forgotBtn').onclick=async()=>{const email=$('loginEmail').value.trim();if(!em
 $('resetBtn').onclick=async()=>{const p=$('resetPassword').value;if(p.length<8){msg('resetMsg','اجعل كلمة المرور 8 أحرف على الأقل.');return;}const {error}=await db.auth.updateUser({password:p});msg('resetMsg',error?error.message:'تم تحديث كلمة المرور. يمكنك تسجيل الدخول الآن.');if(!error){await db.auth.signOut();showLogin();}};
 async function logout(){await db.auth.signOut();currentUser=null;role=null;showLogin();}$('logoutAdmin').onclick=logout;$('logoutRecipient').onclick=logout;
 function statusText(v){return({pending:'قيد الانتظار',accepted:'مقبول',rejected:'مرفوض'})[v]||v||'';}
-function renderAdmin(){const c=coupleRow;if(c){$('husband').value=c.husband_name||'';$('fileNo').value=c.file_number||'';$('wife').value=c.wife_name||'';$('status').value=c.status||'pending';$('couplePublished').checked=!!c.published;}
-$('recipientList').innerHTML=recipients.map(x=>'<div class="item"><b>'+esc(x.recipient_name)+'</b> <span class="pill">'+esc(days[x.weekday])+'</span><div class="muted">'+esc(x.visit_date||'')+' · '+esc(x.start_time||'')+' - '+esc(x.end_time||'')+'</div><label><input type="checkbox" '+(x.published?'checked':'')+' onchange="toggleRecipient(\\''+x.id+'\\',this.checked)"> منشور</label><button class="danger" onclick="deleteRecipient(\\''+x.id+'\\')">حذف</button></div>').join('')||'<p class="muted">لا يوجد مستلمون.</p>';
-$('bookingList').innerHTML=bookings.map(x=>'<div class="item"><b>'+esc(x.slot_date)+'</b><div class="muted">'+esc(x.start_time)+' – '+esc(x.end_time)+'</div><label><input type="checkbox" '+(x.active?'checked':'')+' onchange="toggleBooking(\\''+x.id+'\\',this.checked)"> متاح ومنشور</label><button class="danger" onclick="deleteBooking(\\''+x.id+'\\')">حذف</button></div>').join('')||'<p class="muted">لا توجد مواعيد.</p>';}
+function renderAdmin(){
+ const c=coupleRow;
+ if(c){$('husband').value=c.husband_name||'';$('fileNo').value=c.file_number||'';$('wife').value=c.wife_name||'';$('status').value=c.status||'pending';$('couplePublished').checked=!!c.published;}
+ $('recipientList').innerHTML=recipients.map(x=>'<div class="item"><b>'+esc(x.recipient_name)+'</b> <span class="pill">'+esc(days[x.weekday])+'</span><div class="muted">'+esc(x.visit_date||'')+' · '+esc(x.start_time||'')+' - '+esc(x.end_time||'')+'</div><label><input type="checkbox" '+(x.published?'checked':'')+' onchange="toggleRecipient(\''+x.id+'\',this.checked)"> منشور</label><button class="danger" onclick="deleteRecipient(\''+x.id+'\')">حذف</button></div>').join('')||'<p class="muted">لا يوجد مستلمون.</p>';
+ $('bookingList').innerHTML=bookings.map(x=>'<div class="item"><b>'+esc(x.slot_date)+'</b><div class="muted">'+esc(x.start_time)+' – '+esc(x.end_time)+'</div><label><input type="checkbox" '+(x.active?'checked':'')+' onchange="toggleBooking(\''+x.id+'\',this.checked)"> متاح ومنشور</label><button class="danger" onclick="deleteBooking(\''+x.id+'\')">حذف</button></div>').join('')||'<p class="muted">لا توجد مواعيد.</p>';
+}
 function renderPublic(){const c=coupleRow;$('publicCouple').innerHTML=c&&c.published?'<p>اسم الزوج: <b>'+esc(c.husband_name)+'</b></p><p>رقم الملف: '+esc(c.file_number)+'</p><p>اسم الزوجة: <b>'+esc(c.wife_name)+'</b></p><p>حالة الطلب: '+esc(statusText(c.status))+'</p>':'لا توجد بيانات منشورة حالياً.';
 const r=recipients.filter(x=>x.published);$('publicRecipients').innerHTML=r.length?'<table><tr><th>اليوم</th><th>التاريخ</th><th>من</th><th>إلى</th><th>اسم المستلم</th></tr>'+r.map(x=>'<tr><td>'+esc(days[x.weekday])+'</td><td>'+esc(x.visit_date||'')+'</td><td>'+esc(x.start_time||'')+'</td><td>'+esc(x.end_time||'')+'</td><td>'+esc(x.recipient_name)+'</td></tr>').join('')+'</table>':'لا توجد أسماء منشورة.';
 const b=bookings.filter(x=>x.active);$('publicBookings').innerHTML=b.length?'<table><tr><th>التاريخ</th><th>من</th><th>إلى</th></tr>'+b.map(x=>'<tr><td>'+esc(x.slot_date)+'</td><td>'+esc(x.start_time)+'</td><td>'+esc(x.end_time)+'</td></tr>').join('')+'</table>':'لا توجد مواعيد منشورة.';}
