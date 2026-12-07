@@ -1,491 +1,80 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#173b32">
-<meta name="description" content="تطبيق الخلوة الشرعية لإدارة السجن والمستلمين">
-<link rel="manifest" href="manifest.webmanifest">
-<title>تطبيق الخلوة الشرعية</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173b32"><meta name="description" content="تطبيق الخلوة الشرعية لإدارة السجن والمستلمين">
+<link rel="manifest" href="manifest.webmanifest"><title>تطبيق الخلوة الشرعية</title>
 <style>
-:root{--green:#17634d;--bg:#f4f6f5;--red:#b42318}
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:#18211e}
-header{background:#173b32;color:white;padding:18px 14px;text-align:center}
-header h1{font-size:22px;margin:0 0 6px}
-header p{margin:0;font-size:13px;opacity:.9}
-nav{display:flex;gap:8px;padding:12px;max-width:900px;margin:auto}
-button{border:0;border-radius:10px;padding:11px 14px;font:inherit;cursor:pointer;background:var(--green);color:white}
-nav button{flex:1}
-.secondary{background:#e4ece8;color:#173b32}
-.danger{background:var(--red)}
-main{max-width:900px;margin:0 auto;padding:12px}
-.card{background:white;border:1px solid #e0e7e3;border-radius:14px;padding:15px;margin:10px 0;box-shadow:0 2px 8px #10251a0a}
-h2{font-size:19px;margin:0 0 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
-label{display:block;font-size:13px;margin:7px 0 4px;color:#40514a}
-input,select,textarea{width:100%;padding:11px;border:1px solid #cbd7d1;border-radius:9px;font:inherit;background:white}
-textarea{min-height:70px}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.row button{flex:1}
-.item{border:1px solid #e2e8e4;border-radius:10px;padding:12px;margin:9px 0}
-.muted{color:#65736c;font-size:13px}
-.pill{display:inline-block;padding:3px 9px;border-radius:20px;background:#e7f3ed;color:#17634d;font-size:12px}
-.hidden{display:none!important}
-.notice{background:#fff7e6;border:1px solid #f1d69b;padding:10px;border-radius:10px;font-size:13px}
-table{width:100%;border-collapse:collapse}
-td,th{padding:9px;border-bottom:1px solid #e5eae7;text-align:right;font-size:14px}
-footer{text-align:center;color:#78857e;font-size:12px;padding:22px}
+:root{--green:#17634d;--bg:#f4f6f5;--red:#b42318}*{box-sizing:border-box}body{margin:0;font-family:system-ui,Tahoma,sans-serif;background:var(--bg);color:#18211e}header{background:#173b32;color:white;padding:18px 14px;text-align:center}header h1{font-size:22px;margin:0 0 6px}header p{margin:0;font-size:13px}nav{display:flex;gap:8px;padding:12px;max-width:900px;margin:auto}button{border:0;border-radius:10px;padding:11px 14px;font:inherit;cursor:pointer;background:var(--green);color:white}nav button{flex:1}.secondary{background:#e4ece8;color:#173b32}.danger{background:var(--red)}main{max-width:900px;margin:auto;padding:12px}.card{background:white;border:1px solid #e0e7e3;border-radius:14px;padding:15px;margin:10px 0;box-shadow:0 2px 8px #10251a0a}h2{font-size:19px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}label{display:block;font-size:13px;margin:7px 0 4px;color:#40514a}input,select,textarea{width:100%;padding:11px;border:1px solid #cbd7d1;border-radius:9px;font:inherit;background:white}input[type=checkbox]{width:auto}textarea{min-height:70px}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.row button{flex:1}.item{border:1px solid #e2e8e4;border-radius:10px;padding:12px;margin:9px 0}.muted{color:#65736c;font-size:13px}.pill{display:inline-block;padding:3px 9px;border-radius:20px;background:#e7f3ed;color:#17634d;font-size:12px}.hidden{display:none!important}.notice{background:#fff7e6;border:1px solid #f1d69b;padding:10px;border-radius:10px;font-size:13px}table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid #e5eae7;text-align:right;font-size:14px}footer{text-align:center;color:#78857e;font-size:12px;padding:22px}.linkbtn{background:none;color:#17634d;padding:8px;text-decoration:underline}
 </style>
 </head>
 <body>
-
-<header>
-<h1>تطبيق الخلوة الشرعية</h1>
-<p>إدارة السجن · المستلمون بالسجن</p>
-</header>
-
-<nav>
-<button id="adminTab">إدارة السجن</button>
-<button class="secondary" id="publicTab">المستلمون بالسجن</button>
-</nav>
-
+<header><h1>تطبيق الخلوة الشرعية</h1><p id="headerSub">إدارة السجن · المستلمون بالسجن</p></header>
+<nav id="tabs"><button id="adminTab">إدارة السجن</button><button class="secondary" id="publicTab">المستلمون بالسجن</button></nav>
 <main>
-
-<section id="login" class="card">
-<h2>دخول إدارة السجن</h2>
-<p class="muted">هذه نسخة معاينة محلية. كلمة المرور التجريبية: 1234</p>
-<label>كلمة المرور</label>
-<input id="pass" type="password" placeholder="أدخل كلمة المرور">
-<div class="row">
-<button id="loginBtn">دخول</button>
-</div>
-</section>
-
-<section id="admin" class="hidden">
-
-<div class="notice">
-نسخة تجريبية تحفظ البيانات على هذا الجهاز فقط. لا تدخل بيانات حقيقية أو حساسة قبل إعداد الاستضافة والحماية.
-</div>
-
-<div class="card">
-<h2>بيانات الزوجين</h2>
-<div class="grid">
-<div>
-<label>اسم الزوج</label>
-<input id="husband">
-</div>
-<div>
-<label>رقم الزوج / رقم الملف</label>
-<input id="fileNo">
-</div>
-<div>
-<label>اسم الزوجة</label>
-<input id="wife">
-</div>
-<div>
-<label>حالة الطلب</label>
-<select id="status">
-<option>قيد الانتظار</option>
-<option>مقبول</option>
-<option>مرفوض</option>
-</select>
-</div>
-</div>
-
-<label>ملاحظات الإدارة (خاصة ولا تظهر للمستلمين)</label>
-<textarea id="notes"></textarea>
-
-<label>
-<input id="couplePublished" type="checkbox" style="width:auto">
-نشر بيانات الزوجين للمستلمين
-</label>
-
-<div class="row">
-<button id="saveCouple">حفظ البيانات</button>
-</div>
-</div>
-
-<div class="card">
-<h2>جدول المستلمين الأسبوعي</h2>
-<div class="grid">
-<div>
-<label>اليوم</label>
-<select id="weekday">
-<option>السبت</option>
-<option>الأحد</option>
-<option>الاثنين</option>
-<option>الثلاثاء</option>
-<option>الأربعاء</option>
-<option>الخميس</option>
-<option>الجمعة</option>
-</select>
-</div>
-<div>
-<label>التاريخ</label>
-<input id="recipientDate" type="date">
-</div>
-<div>
-<label>الوقت</label>
-<input id="recipientTime" type="time">
-</div>
-<div>
-<label>اسم المستلم</label>
-<input id="recipientName">
-</div>
-</div>
-
-<label>
-<input id="recipientPublished" type="checkbox" checked style="width:auto">
-نشر هذا الاسم
-</label>
-
-<div class="row">
-<button id="addRecipient">إضافة مستلم</button>
-</div>
-<div id="recipientList"></div>
-</div>
-
-<div class="card">
-<h2>جدول الحجوزات</h2>
-<div class="grid">
-<div>
-<label>التاريخ</label>
-<input id="bookingDate" type="date">
-</div>
-<div>
-<label>وقت البداية</label>
-<input id="startTime" type="time">
-</div>
-<div>
-<label>وقت النهاية</label>
-<input id="endTime" type="time">
-</div>
-</div>
-
-<label>
-<input id="bookingActive" type="checkbox" checked style="width:auto">
-الموعد متاح ومنشور
-</label>
-
-<div class="row">
-<button id="addBooking">إضافة موعد</button>
-</div>
-<div id="bookingList"></div>
-</div>
-
-<div class="row">
-<button class="secondary" id="logout">تسجيل الخروج</button>
-</div>
-</section>
-
-<section id="public" class="hidden">
-
-<div class="card">
-<h2>بيانات الزوجين المنشورة</h2>
-<div id="publicCouple" class="muted">
-لا توجد بيانات منشورة حالياً.
-</div>
-</div>
-
-<div class="card">
-<h2>جدول المستلمين الأسبوعي</h2>
-<div id="publicRecipients" class="muted">
-لا توجد أسماء منشورة.
-</div>
-</div>
-
-<div class="card">
-<h2>المواعيد المنشورة</h2>
-<div id="publicBookings" class="muted">
-لا توجد مواعيد منشورة.
-</div>
-</div>
-
-</section>
-</main>
-
-<footer>تطبيق الخلوة الشرعية – نسخة معاينة أولية</footer>
-
+<section id="login" class="card hidden"><h2 id="loginTitle">تسجيل الدخول</h2><p class="muted" id="loginHint">أدخل البريد الإلكتروني وكلمة المرور المخصصة لك.</p>
+<label>البريد الإلكتروني</label><input id="loginEmail" type="email" autocomplete="username">
+<label>كلمة المرور</label><input id="loginPassword" type="password" autocomplete="current-password">
+<div class="row"><button id="loginBtn">دخول</button></div><div class="row"><button class="linkbtn" id="forgotBtn">نسيت كلمة المرور؟</button></div><p id="loginMsg" class="muted"></p></section>
+<section id="resetBox" class="card hidden"><h2>تعيين كلمة مرور جديدة</h2><label>كلمة المرور الجديدة (8 أحرف على الأقل)</label><input id="resetPassword" type="password" minlength="8" autocomplete="new-password"><div class="row"><button id="resetBtn">حفظ كلمة المرور</button></div><p id="resetMsg" class="muted"></p></section>
+<section id="admin" class="hidden"><div class="row"><button class="secondary" id="settingsAdmin">إعدادات الحساب</button><button class="secondary" id="logoutAdmin">تسجيل الخروج</button></div>
+<div class="card"><h2>بيانات الزوجين</h2><div class="grid"><div><label>اسم الزوج</label><input id="husband"></div><div><label>رقم الزوج / رقم الملف</label><input id="fileNo"></div><div><label>اسم الزوجة</label><input id="wife"></div><div><label>حالة الطلب</label><select id="status"><option value="pending">قيد الانتظار</option><option value="accepted">مقبول</option><option value="rejected">مرفوض</option></select></div></div>
+<label>ملاحظات الإدارة (خاصة ولا تظهر للمستلمين)</label><textarea id="notes"></textarea><label><input id="couplePublished" type="checkbox"> نشر بيانات الزوجين للمستلمين</label><div class="row"><button id="saveCouple">حفظ البيانات</button></div></div>
+<div class="card"><h2>جدول المستلمين الأسبوعي</h2><div class="grid"><div><label>اليوم</label><select id="weekday"><option value="0">السبت</option><option value="1">الأحد</option><option value="2">الاثنين</option><option value="3">الثلاثاء</option><option value="4">الأربعاء</option><option value="5">الخميس</option><option value="6">الجمعة</option></select></div><div><label>التاريخ</label><input id="recipientDate" type="date"></div><div><label>وقت البداية</label><input id="recipientTime" type="time"></div><div><label>وقت النهاية</label><input id="recipientEndTime" type="time"></div><div><label>اسم المستلم</label><input id="recipientName"></div></div><label><input id="recipientPublished" type="checkbox" checked> نشر هذا الاسم</label><div class="row"><button id="addRecipient">إضافة مستلم</button></div><div id="recipientList"></div></div>
+<div class="card"><h2>جدول الحجوزات</h2><div class="grid"><div><label>التاريخ</label><input id="bookingDate" type="date"></div><div><label>وقت البداية</label><input id="startTime" type="time"></div><div><label>وقت النهاية</label><input id="endTime" type="time"></div></div><label><input id="bookingActive" type="checkbox" checked> الموعد متاح ومنشور</label><div class="row"><button id="addBooking">إضافة موعد</button></div><div id="bookingList"></div></div></section>
+<section id="public" class="hidden"><div class="row"><button class="secondary" id="settingsRecipient">إعدادات الحساب</button><button class="secondary" id="logoutRecipient">تسجيل الخروج</button></div><div class="card"><h2>بيانات الزوجين المنشورة</h2><div id="publicCouple" class="muted">لا توجد بيانات منشورة حالياً.</div></div><div class="card"><h2>جدول المستلمين الأسبوعي</h2><div id="publicRecipients" class="muted">لا توجد أسماء منشورة.</div></div><div class="card"><h2>المواعيد المنشورة</h2><div id="publicBookings" class="muted">لا توجد مواعيد منشورة.</div></div></section>
+<section id="accountSettings" class="card hidden"><h2>إعدادات الحساب</h2><p class="muted" id="currentEmail"></p><label>كلمة المرور الحالية للتأكيد</label><input id="currentPassword" type="password" autocomplete="current-password"><label>كلمة المرور الجديدة</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password"><div class="row"><button id="changePassword">تغيير كلمة المرور</button></div><hr><label>البريد الإلكتروني الجديد</label><input id="newEmail" type="email"><div class="row"><button id="changeEmail">تغيير البريد الإلكتروني</button></div><p class="muted">قد تصلك رسائل تأكيد إلى البريد الجديد والحالي. أكمل التأكيد من بريدك.</p><div class="row"><button class="secondary" id="closeSettings">عودة</button></div><p id="settingsMsg" class="muted"></p></section>
+</main><footer>تطبيق الخلوة الشرعية</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const $=id=>document.getElementById(id);
-const key='takhlia_v6_data';
-
-let data={couple:null,recipients:[],bookings:[]};
-
-try{
-data={...data,...JSON.parse(localStorage.getItem(key)||'{}')};
-}catch(e){}
-
-const save=()=>localStorage.setItem(key,JSON.stringify(data));
-
-/* تحديد وضع واجهة المستلمين */
-const recipientsOnly =
-new URLSearchParams(location.search).get('view') === 'recipients';
-
-/* إخفاء جميع أدوات الإدارة في رابط المستلمين */
-if(recipientsOnly){
-$('adminTab').classList.add('hidden');
-$('publicTab').classList.add('hidden');
-$('login').classList.add('hidden');
-$('admin').classList.add('hidden');
-document.querySelector('nav').classList.add('hidden');
-document.querySelector('header p').textContent='واجهة المستلمين بالسجن';
+const SUPABASE_URL='https://nabuqqdlljaabhiyvssl.supabase.co';
+const SUPABASE_KEY='sb_publishable_XFOgDLi8NSYmCkKCdJ3HeQ_87-rWSej';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id),params=new URLSearchParams(location.search),recipientsOnly=params.get('view')==='recipients';
+let currentUser=null,role=null,coupleRow=null,recipients=[],bookings=[],privateNoteId=null;
+const days=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function msg(id,s){$(id).textContent=s||'';}
+function hideAll(){['login','resetBox','admin','public','accountSettings'].forEach(x=>$(x).classList.add('hidden'));}
+function showLogin(){hideAll();$('login').classList.remove('hidden');$('loginTitle').textContent=recipientsOnly?'دخول المستلمين بالسجن':'تسجيل الدخول';$('headerSub').textContent=recipientsOnly?'واجهة المستلمين بالسجن':'إدارة السجن';$('tabs').classList.toggle('hidden',recipientsOnly);}
+async function checkRole(){const {data,error}=await db.rpc('current_app_role');if(error)throw error;return data;}
+async function loadData(){
+ const c=await db.from('couples').select('*').order('created_at',{ascending:false}).limit(1);if(c.error)throw c.error;coupleRow=c.data?.[0]||null;
+ if(role==='admin'&&coupleRow){const n=await db.from('couple_private_notes').select('*').eq('couple_id',coupleRow.id).maybeSingle();if(n.error)throw n.error;privateNoteId=n.data?.id||null;$('notes').value=n.data?.note||'';}
+ const r=await db.from('weekly_recipients').select('*').order('weekday').order('start_time');if(r.error)throw r.error;recipients=r.data||[];
+ const b=await db.from('booking_slots').select('*').order('slot_date').order('start_time');if(b.error)throw b.error;bookings=b.data||[];
 }
-
-/* التنقل بين الواجهات */
-function show(which){
-
-/* منع فتح الإدارة من رابط المستلمين */
-if(recipientsOnly){
-which='public';
+async function enterApp(){
+ currentUser=(await db.auth.getUser()).data.user;if(!currentUser){showLogin();return;}
+ role=await checkRole();if(!['admin','recipient'].includes(role)){await db.auth.signOut();throw new Error('هذا الحساب غير مخصص لإدارة السجن أو للمستلمين.');}
+ if(recipientsOnly&&role!=='recipient'){await db.auth.signOut();throw new Error('هذا الرابط مخصص لحساب المستلمين فقط.');}
+ await loadData();hideAll();$(role==='admin'?'admin':'public').classList.remove('hidden');$('headerSub').textContent=role==='admin'?'إدارة السجن':'واجهة المستلمين بالسجن';$('tabs').classList.toggle('hidden',recipientsOnly);if(role==='admin')renderAdmin();renderPublic();
 }
-
-$('login').classList.toggle('hidden',which!=='login');
-$('admin').classList.toggle('hidden',which!=='admin');
-$('public').classList.toggle('hidden',which!=='public');
-
-$('adminTab').classList.toggle('secondary',which!=='admin');
-$('publicTab').classList.toggle('secondary',which!=='public');
-
-if(which==='public')renderPublic();
-if(which==='admin')renderAdmin();
-}
-
-$('adminTab').onclick=()=>{
-if(recipientsOnly)return;
-show(sessionStorage.takhliaAuth==='yes'?'admin':'login');
-};
-
-$('publicTab').onclick=()=>show('public');
-
-$('loginBtn').onclick=()=>{
-if($('pass').value==='1234'){
-sessionStorage.takhliaAuth='yes';
-$('pass').value='';
-show('admin');
-}else{
-alert('كلمة المرور غير صحيحة');
-}
-};
-
-$('logout').onclick=()=>{
-sessionStorage.removeItem('takhliaAuth');
-show('login');
-};
-
-/* حفظ بيانات الزوجين */
-$('saveCouple').onclick=()=>{
-data.couple={
-husband:$('husband').value.trim(),
-fileNo:$('fileNo').value.trim(),
-wife:$('wife').value.trim(),
-status:$('status').value,
-notes:$('notes').value,
-published:$('couplePublished').checked
-};
-save();
-alert('تم حفظ البيانات');
-renderAdmin();
-};
-
-/* حماية عرض النصوص */
-function esc(s){
-return String(s||'').replace(/[&<>"']/g,c=>({
-'&':'&amp;',
-'<':'&lt;',
-'>':'&gt;',
-'"':'&quot;',
-"'":'&#39;'
-}[c]));
-}
-
-/* إضافة مستلم */
-$('addRecipient').onclick=()=>{
-if(!$('recipientName').value.trim()){
-return alert('أدخل اسم المستلم');
-}
-
-data.recipients.push({
-id:Date.now(),
-day:$('weekday').value,
-date:$('recipientDate').value,
-time:$('recipientTime').value,
-name:$('recipientName').value.trim(),
-published:$('recipientPublished').checked
-});
-
-$('recipientName').value='';
-save();
-renderAdmin();
-};
-
-/* إضافة موعد */
-$('addBooking').onclick=()=>{
-if(!$('bookingDate').value||
-!$('startTime').value||
-!$('endTime').value){
-return alert('أكمل التاريخ ووقت البداية والنهاية');
-}
-
-data.bookings.push({
-id:Date.now(),
-date:$('bookingDate').value,
-start:$('startTime').value,
-end:$('endTime').value,
-active:$('bookingActive').checked
-});
-
-save();
-renderAdmin();
-};
-
-/* حذف سجل */
-function removeItem(type,id){
-data[type]=data[type].filter(x=>x.id!==id);
-save();
-renderAdmin();
-renderPublic();
-}
-
-/* عرض بيانات الإدارة */
-function renderAdmin(){
-
-let c=data.couple;
-
-if(c){
-$('husband').value=c.husband||'';
-$('fileNo').value=c.fileNo||'';
-$('wife').value=c.wife||'';
-$('status').value=c.status||'قيد الانتظار';
-$('notes').value=c.notes||'';
-$('couplePublished').checked=!!c.published;
-}
-
-$('recipientList').innerHTML=data.recipients.map(x=>`
-<div class="item">
-<b>${esc(x.name)}</b>
-<span class="pill">${esc(x.day)}</span>
-<div class="muted">${esc(x.date)} · ${esc(x.time)}</div>
-<label>
-<input type="checkbox" style="width:auto"
-${x.published?'checked':''}
-onchange="togglePub('recipients',${x.id},this.checked)">
-منشور
-</label>
-<button class="danger"
-onclick="removeItem('recipients',${x.id})">حذف</button>
-</div>
-`).join('')||'<p class="muted">لا يوجد مستلمون.</p>';
-
-$('bookingList').innerHTML=data.bookings.map(x=>`
-<div class="item">
-<b>${esc(x.date)}</b>
-<div class="muted">${esc(x.start)} – ${esc(x.end)}</div>
-<label>
-<input type="checkbox" style="width:auto"
-${x.active?'checked':''}
-onchange="togglePub('bookings',${x.id},this.checked)">
-متاح ومنشور
-</label>
-<button class="danger"
-onclick="removeItem('bookings',${x.id})">حذف</button>
-</div>
-`).join('')||'<p class="muted">لا توجد مواعيد.</p>';
-}
-
-/* نشر وإخفاء */
-function togglePub(type,id,val){
-
-let x=data[type].find(x=>x.id===id);
-
-if(x){
-if(type==='bookings'){
-x.active=val;
-}else{
-x.published=val;
-}
-
-save();
-renderPublic();
-}
-}
-
-/* واجهة المستلمين */
-function renderPublic(){
-
-let c=data.couple;
-
-$('publicCouple').innerHTML=
-c&&c.published
-?`
-<p>اسم الزوج: <b>${esc(c.husband)}</b></p>
-<p>رقم الملف: ${esc(c.fileNo)}</p>
-<p>اسم الزوجة: <b>${esc(c.wife)}</b></p>
-<p>حالة الطلب: ${esc(c.status)}</p>
-`
-:'لا توجد بيانات منشورة حالياً.';
-
-let r=data.recipients.filter(x=>x.published);
-
-$('publicRecipients').innerHTML=r.length
-?`
-<table>
-<tr>
-<th>اليوم</th>
-<th>التاريخ</th>
-<th>الوقت</th>
-<th>اسم المستلم</th>
-</tr>
-${r.map(x=>`
-<tr>
-<td>${esc(x.day)}</td>
-<td>${esc(x.date)}</td>
-<td>${esc(x.time)}</td>
-<td>${esc(x.name)}</td>
-</tr>
-`).join('')}
-</table>
-`
-:'لا توجد أسماء منشورة.';
-
-let b=data.bookings.filter(x=>x.active);
-
-$('publicBookings').innerHTML=b.length
-?`
-<table>
-<tr>
-<th>اليوم</th>
-<th>التاريخ</th>
-<th>من</th>
-<th>إلى</th>
-</tr>
-${b.map(x=>`
-<tr>
-<td>${new Date(x.date+'T12:00:00').toLocaleDateString('ar',{weekday:'long'})}</td>
-<td>${esc(x.date)}</td>
-<td>${esc(x.start)}</td>
-<td>${esc(x.end)}</td>
-</tr>
-`).join('')}
-</table>
-`
-:'لا توجد مواعيد منشورة.';
-}
-
-/* فتح الواجهة المناسبة */
-if(recipientsOnly){
-show('public');
-}else{
-show('public');
-}
-
-/* تشغيل Service Worker */
-if('serviceWorker' in navigator){
-window.addEventListener('load',()=>{
-navigator.serviceWorker.register('./sw.js').catch(()=>{});
-});
-}
-</script>
-</body>
-</html>
+$('adminTab').onclick=()=>{if(recipientsOnly)return;if(role==='admin'){hideAll();$('admin').classList.remove('hidden');}else showLogin();};
+$('publicTab').onclick=()=>{if(role==='recipient'){hideAll();$('public').classList.remove('hidden');renderPublic();}else showLogin();};
+$('loginBtn').onclick=async()=>{msg('loginMsg','جارٍ تسجيل الدخول...');const {error}=await db.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});if(error){msg('loginMsg',error.message);return;}try{await enterApp();}catch(e){msg('loginMsg',e.message);}};
+$('forgotBtn').onclick=async()=>{const email=$('loginEmail').value.trim();if(!email){msg('loginMsg','اكتب بريدك الإلكتروني أولاً.');return;}msg('loginMsg','جارٍ إرسال رابط الاستعادة...');const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname+(recipientsOnly?'?view=recipients&reset=1':'?reset=1')});msg('loginMsg',error?error.message:'إذا كان البريد مسجلاً، فستصلك رسالة لاستعادة كلمة المرور.');};
+$('resetBtn').onclick=async()=>{const p=$('resetPassword').value;if(p.length<8){msg('resetMsg','اجعل كلمة المرور 8 أحرف على الأقل.');return;}const {error}=await db.auth.updateUser({password:p});msg('resetMsg',error?error.message:'تم تحديث كلمة المرور. يمكنك تسجيل الدخول الآن.');if(!error){await db.auth.signOut();showLogin();}};
+async function logout(){await db.auth.signOut();currentUser=null;role=null;showLogin();}$('logoutAdmin').onclick=logout;$('logoutRecipient').onclick=logout;
+function statusText(v){return({pending:'قيد الانتظار',accepted:'مقبول',rejected:'مرفوض'})[v]||v||'';}
+function renderAdmin(){const c=coupleRow;if(c){$('husband').value=c.husband_name||'';$('fileNo').value=c.file_number||'';$('wife').value=c.wife_name||'';$('status').value=c.status||'pending';$('couplePublished').checked=!!c.published;}
+$('recipientList').innerHTML=recipients.map(x=>'<div class="item"><b>'+esc(x.recipient_name)+'</b> <span class="pill">'+esc(days[x.weekday])+'</span><div class="muted">'+esc(x.visit_date||'')+' · '+esc(x.start_time||'')+' - '+esc(x.end_time||'')+'</div><label><input type="checkbox" '+(x.published?'checked':'')+' onchange="toggleRecipient(\\''+x.id+'\\',this.checked)"> منشور</label><button class="danger" onclick="deleteRecipient(\\''+x.id+'\\')">حذف</button></div>').join('')||'<p class="muted">لا يوجد مستلمون.</p>';
+$('bookingList').innerHTML=bookings.map(x=>'<div class="item"><b>'+esc(x.slot_date)+'</b><div class="muted">'+esc(x.start_time)+' – '+esc(x.end_time)+'</div><label><input type="checkbox" '+(x.active?'checked':'')+' onchange="toggleBooking(\\''+x.id+'\\',this.checked)"> متاح ومنشور</label><button class="danger" onclick="deleteBooking(\\''+x.id+'\\')">حذف</button></div>').join('')||'<p class="muted">لا توجد مواعيد.</p>';}
+function renderPublic(){const c=coupleRow;$('publicCouple').innerHTML=c&&c.published?'<p>اسم الزوج: <b>'+esc(c.husband_name)+'</b></p><p>رقم الملف: '+esc(c.file_number)+'</p><p>اسم الزوجة: <b>'+esc(c.wife_name)+'</b></p><p>حالة الطلب: '+esc(statusText(c.status))+'</p>':'لا توجد بيانات منشورة حالياً.';
+const r=recipients.filter(x=>x.published);$('publicRecipients').innerHTML=r.length?'<table><tr><th>اليوم</th><th>التاريخ</th><th>من</th><th>إلى</th><th>اسم المستلم</th></tr>'+r.map(x=>'<tr><td>'+esc(days[x.weekday])+'</td><td>'+esc(x.visit_date||'')+'</td><td>'+esc(x.start_time||'')+'</td><td>'+esc(x.end_time||'')+'</td><td>'+esc(x.recipient_name)+'</td></tr>').join('')+'</table>':'لا توجد أسماء منشورة.';
+const b=bookings.filter(x=>x.active);$('publicBookings').innerHTML=b.length?'<table><tr><th>التاريخ</th><th>من</th><th>إلى</th></tr>'+b.map(x=>'<tr><td>'+esc(x.slot_date)+'</td><td>'+esc(x.start_time)+'</td><td>'+esc(x.end_time)+'</td></tr>').join('')+'</table>':'لا توجد مواعيد منشورة.';}
+$('saveCouple').onclick=async()=>{const payload={husband_name:$('husband').value.trim(),file_number:$('fileNo').value.trim(),wife_name:$('wife').value.trim(),status:$('status').value,published:$('couplePublished').checked};const q=coupleRow?await db.from('couples').update(payload).eq('id',coupleRow.id).select().single():await db.from('couples').insert(payload).select().single();if(q.error){alert(q.error.message);return;}coupleRow=q.data;const note=$('notes').value.trim();if(privateNoteId){const n=await db.from('couple_private_notes').update({note}).eq('id',privateNoteId);if(n.error)alert('تعذر حفظ الملاحظة: '+n.error.message);}else if(note){const n=await db.from('couple_private_notes').insert({couple_id:coupleRow.id,note}).select().single();if(n.error)alert('تعذر حفظ الملاحظة: '+n.error.message);else privateNoteId=n.data.id;}alert('تم حفظ البيانات');renderPublic();};
+$('addRecipient').onclick=async()=>{const name=$('recipientName').value.trim(),start=$('recipientTime').value,end=$('recipientEndTime').value;if(!name||!start||!end){alert('أدخل الاسم ووقت البداية والنهاية');return;}const {error}=await db.from('weekly_recipients').insert({weekday:Number($('weekday').value),recipient_name:name,visit_date:$('recipientDate').value||null,start_time:start,end_time:end,published:$('recipientPublished').checked});if(error){alert(error.message);return;}await loadData();renderAdmin();renderPublic();$('recipientName').value='';};
+$('addBooking').onclick=async()=>{const d=$('bookingDate').value,s=$('startTime').value,e=$('endTime').value;if(!d||!s||!e||e<=s){alert('أدخل تاريخاً ووقتاً صحيحاً');return;}const {error}=await db.from('booking_slots').insert({slot_date:d,start_time:s,end_time:e,active:$('bookingActive').checked});if(error){alert(error.message);return;}await loadData();renderAdmin();renderPublic();};
+window.toggleRecipient=async(id,v)=>{const {error}=await db.from('weekly_recipients').update({published:v}).eq('id',id);if(error)alert(error.message);await loadData();renderAdmin();renderPublic();};
+window.deleteRecipient=async id=>{if(!confirm('حذف هذا الاسم؟'))return;const {error}=await db.from('weekly_recipients').delete().eq('id',id);if(error)alert(error.message);await loadData();renderAdmin();renderPublic();};
+window.toggleBooking=async(id,v)=>{const {error}=await db.from('booking_slots').update({active:v}).eq('id',id);if(error)alert(error.message);await loadData();renderAdmin();renderPublic();};
+window.deleteBooking=async id=>{if(!confirm('حذف هذا الموعد؟'))return;const {error}=await db.from('booking_slots').delete().eq('id',id);if(error)alert(error.message);await loadData();renderAdmin();renderPublic();};
+function openSettings(){hideAll();$('accountSettings').classList.remove('hidden');$('currentEmail').textContent='البريد الحالي: '+(currentUser?.email||'');msg('settingsMsg','');}
+$('settingsAdmin').onclick=openSettings;$('settingsRecipient').onclick=openSettings;$('closeSettings').onclick=()=>{hideAll();$(role==='admin'?'admin':'public').classList.remove('hidden');};
+$('changePassword').onclick=async()=>{const old=$('currentPassword').value,p=$('newPassword').value;if(!old||p.length<8){msg('settingsMsg','أدخل كلمة المرور الحالية واجعل الجديدة 8 أحرف على الأقل.');return;}const v=await db.auth.signInWithPassword({email:currentUser.email,password:old});if(v.error){msg('settingsMsg','كلمة المرور الحالية غير صحيحة.');return;}const {error}=await db.auth.updateUser({password:p});msg('settingsMsg',error?error.message:'تم تغيير كلمة المرور بنجاح.');$('currentPassword').value='';$('newPassword').value='';};
+$('changeEmail').onclick=async()=>{const email=$('newEmail').value.trim();if(!email){msg('settingsMsg','أدخل البريد الإلكتروني الجديد.');return;}const {error}=await db.auth.updateUser({email});msg('settingsMsg',error?error.message:'تم إرسال رسائل تأكيد البريد. أكمل التأكيد من بريدك الإلكتروني.');};
+db.auth.onAuthStateChange(async(event)=>{if(event==='PASSWORD_RECOVERY'){hideAll();$('resetBox').classList.remove('hidden');}});
+(async()=>{try{const {data:{session}}=await db.auth.getSession();if(session)await enterApp();else showLogin();}catch(e){showLogin();msg('loginMsg',e.message);}})();
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
