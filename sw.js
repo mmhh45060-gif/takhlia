@@ -1,5 +1,5 @@
 
-const CACHE='takhlia-v7-cache';
+const CACHE='takhlia-v9-cache';
 
 const FILES=[
  './',
@@ -12,7 +12,11 @@ const FILES=[
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
-  try{await cache.addAll(FILES);}catch(e){console.warn(e);}
+  try{
+   await cache.addAll(FILES);
+  }catch(e){
+   console.warn('Cache install:',e);
+  }
   await self.skipWaiting();
  })());
 });
@@ -30,13 +34,17 @@ self.addEventListener('activate',event=>{
 
 self.addEventListener('fetch',event=>{
  if(event.request.method!=='GET')return;
+ if(new URL(event.request.url).origin!==self.location.origin)return;
 
  event.respondWith((async()=>{
   const cached=await caches.match(event.request);
   if(cached)return cached;
 
-  try{return await fetch(event.request);}
-  catch(e){return cached||Response.error();}
+  try{
+   return await fetch(event.request);
+  }catch(e){
+   return cached||Response.error();
+  }
  })());
 });
 
@@ -63,9 +71,11 @@ self.addEventListener('push',event=>{
    body,
    icon:'./icon-192.png',
    badge:'./icon-192.png',
-   tag:data.tag||'takhlia-push-'+Date.now(),
+   tag:data.tag||'takhlia-push',
    renotify:true,
-   data:{url:data.url||'./?view=recipients'}
+   data:{
+    url:data.url||'./?view=recipients'
+   }
   })
  );
 });
@@ -87,7 +97,7 @@ self.addEventListener('notificationclick',event=>{
   for(const client of windows){
    if(new URL(client.url).origin===self.location.origin){
     await client.focus();
-    if('navigate' in client)await client.navigate(target);
+    if('navigate'in client)await client.navigate(target);
     return;
    }
   }
