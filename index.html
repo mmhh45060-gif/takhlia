@@ -83,20 +83,25 @@ function toggleDateView(buttonId,viewId,renderFn){
 function coupleDateLabel(c){
  const raw=c?.created_at;
  if(!raw)return 'بدون تاريخ';
- const d=new Date(raw);if(Number.isNaN(d.getTime()))return String(raw).slice(0,10)||'بدون تاريخ';
- return d.toLocaleDateString('en-CA');
+ const iso=String(raw).slice(0,10);
+ return /^\d{4}-\d{2}-\d{2}$/.test(iso)?iso:'بدون تاريخ';
 }
-function renderCoupleDateView(targetId){
+function renderCoupleDateView(targetId,selectedDate=''){
  const c=coupleRow;const target=$(targetId);if(!target)return;
- if(!c||(targetId==='publicCoupleDateView'&&!c.published)){target.innerHTML='<p class="muted">لا توجد بيانات زوجين منشورة.</p>';return;}
- const date=coupleDateLabel(c);
- target.innerHTML='<section class="item"><h3>'+esc(dateGroupTitle(date))+'</h3><p>اسم الزوج: <b>'+esc(c.husband_name)+'</b></p><p>رقم الملف: '+esc(c.file_number)+'</p><p>اسم الزوجة: <b>'+esc(c.wife_name)+'</b></p><p>حالة الطلب: '+esc(statusText(c.status))+'</p></section>';
+ const visible=!!c&&(targetId!=='publicCoupleDateView'||!!c.published);
+ const date=c?coupleDateLabel(c):'';
+ const match=visible&&(!selectedDate||selectedDate===date);
+ target.innerHTML='<label>اختر التاريخ</label><input type="date" id="'+targetId+'Picker" value="'+esc(selectedDate)+'" onchange="renderCoupleDateView(\''+targetId+'\',this.value)"><div class="muted">اضغط هنا لاختيار التاريخ</div>'+
+ (match?'<section class="item"><h3>'+esc(dateGroupTitle(date))+'</h3><p>اسم الزوج: <b>'+esc(c.husband_name)+'</b></p><p>رقم الملف: '+esc(c.file_number)+'</p><p>اسم الزوجة: <b>'+esc(c.wife_name)+'</b></p><p>حالة الطلب: '+esc(statusText(c.status))+'</p></section>':('<p class="muted">'+(visible?'لا توجد بيانات في التاريخ المحدد.':'لا توجد بيانات زوجين منشورة.')+'</p>'));
 }
+function filterRecipientDate(which){if(which==='admin')renderAdmin();else renderPublic();}
 function renderAdmin(){
  const c=coupleRow;
  if(c){$('husband').value=c.husband_name||'';$('fileNo').value=c.file_number||'';$('wife').value=c.wife_name||'';$('status').value=c.status||'pending';$('couplePublished').checked=!!c.published;}
- const recipientGroups=groupByDate(recipients,'visit_date');
- $('recipientList').innerHTML=recipientGroups.length?recipientGroups.map(([date,items])=>'<section class="item"><h3>'+esc(dateGroupTitle(date))+'</h3>'+items.map(x=>'<div class="item"><b>'+esc(x.recipient_name)+'</b> <span class="pill">'+esc(days[x.weekday])+'</span><div class="muted">'+esc(x.visit_date||'بدون تاريخ')+' · '+esc(formatTime(x.start_time))+' - '+esc(formatTime(x.end_time))+'</div><label><input type="checkbox" '+(x.published?'checked':'')+' onchange="toggleRecipient(\''+x.id+'\',this.checked)"> منشور</label><button class="danger" onclick="deleteRecipient(\''+x.id+'\')">حذف</button></div>').join('')+'</section>').join(''):'<p class="muted">لا يوجد مستلمون.</p>';
+ const adminDate=$('adminRecipientFilter')?.value||'';
+ const adminFiltered=adminDate?recipients.filter(x=>x.visit_date===adminDate):recipients;
+ const recipientGroups=groupByDate(adminFiltered,'visit_date');
+ $('recipientList').innerHTML='<label>اختر التاريخ</label><input type="date" id="adminRecipientFilter" value="'+esc(adminDate)+'" onchange="filterRecipientDate(\'admin\')"><div class="muted">اضغط هنا لاختيار التاريخ</div>'+(recipientGroups.length?recipientGroups.map(([date,items])=>'<section class="item"><h3>'+esc(dateGroupTitle(date))+'</h3>'+items.map(x=>'<div class="item"><b>'+esc(x.recipient_name)+'</b> <span class="pill">'+esc(days[x.weekday])+'</span><div class="muted">'+esc(x.visit_date||'بدون تاريخ')+' · '+esc(formatTime(x.start_time))+' - '+esc(formatTime(x.end_time))+'</div><label><input type="checkbox" '+(x.published?'checked':'')+' onchange="toggleRecipient(\''+x.id+'\',this.checked)"> منشور</label><button class="danger" onclick="deleteRecipient(\''+x.id+'\')">حذف</button></div>').join('')+'</section>').join(''):'<p class="muted">لا يوجد مستلمون في التاريخ المحدد.</p>');
  const bookingGroups=groupByDate(bookings,'slot_date');
  $('bookingList').innerHTML=bookingGroups.length?bookingGroups.map(([date,items])=>'<section class="item"><h3>'+esc(dateGroupTitle(date))+'</h3>'+items.map(x=>'<div class="item"><b>'+esc(x.slot_date)+'</b><div class="muted">'+esc(formatTime(x.start_time))+' – '+esc(formatTime(x.end_time))+'</div><label><input type="checkbox" '+(x.active?'checked':'')+' onchange="toggleBooking(\''+x.id+'\',this.checked)"> متاح ومنشور</label><button class="danger" onclick="deleteBooking(\''+x.id+'\')">حذف</button></div>').join('')+'</section>').join(''):'<p class="muted">لا توجد طلبات خلوة.</p>';
 }
@@ -114,8 +119,10 @@ function renderPublic(){
   const action=role==='recipient'?'<button class="secondary" style="margin-right:8px" onclick="toggleWifeArrived()">'+(c.wife_arrived?'إلغاء علامة الحضور':'تسجيل حضور الزوجة ✓')+'</button>':'';
   $('publicCouple').innerHTML='<p>اسم الزوج: <b>'+esc(c.husband_name)+'</b></p><p>رقم الملف: '+esc(c.file_number)+'</p><p>اسم الزوجة: <b>'+esc(c.wife_name)+'</b> '+action+'</p><p class="muted">'+arrival+'</p><p>حالة الطلب: '+esc(statusText(c.status))+'</p>';
  }else $('publicCouple').textContent='لا توجد بيانات منشورة حالياً.';
- const recipientGroups=groupByDate(recipients.filter(x=>x.published),'visit_date');
- $('publicRecipients').innerHTML=recipientGroups.length?recipientGroups.map(([date,items])=>'<section class="item"><h3>'+esc(dateGroupTitle(date))+'</h3><table><tr><th>اليوم</th><th>من</th><th>إلى</th><th>اسم المستلم</th></tr>'+items.map(x=>'<tr><td>'+esc(days[x.weekday])+'</td><td>'+esc(formatTime(x.start_time))+'</td><td>'+esc(formatTime(x.end_time))+'</td><td>'+esc(x.recipient_name)+'</td></tr>').join('')+'</table></section>').join(''):'لا توجد أسماء منشورة.';
+ const publicDate=$('publicRecipientFilter')?.value||'';
+ const publicFiltered=recipients.filter(x=>x.published&&(!publicDate||x.visit_date===publicDate));
+ const recipientGroups=groupByDate(publicFiltered,'visit_date');
+ $('publicRecipients').innerHTML='<label>اختر التاريخ</label><input type="date" id="publicRecipientFilter" value="'+esc(publicDate)+'" onchange="filterRecipientDate(\'public\')"><div class="muted">اضغط هنا لاختيار التاريخ</div>'+(recipientGroups.length?recipientGroups.map(([date,items])=>'<section class="item"><h3>'+esc(dateGroupTitle(date))+'</h3><table><tr><th>اليوم</th><th>من</th><th>إلى</th><th>اسم المستلم</th></tr>'+items.map(x=>'<tr><td>'+esc(days[x.weekday])+'</td><td>'+esc(formatTime(x.start_time))+'</td><td>'+esc(formatTime(x.end_time))+'</td><td>'+esc(x.recipient_name)+'</td></tr>').join('')+'</table></section>').join(''):'<p class="muted">لا توجد أسماء منشورة في التاريخ المحدد.</p>');
  const bookingGroups=groupByDate(bookings.filter(x=>x.active),'slot_date');
  $('publicBookings').innerHTML=bookingGroups.length?bookingGroups.map(([date,items])=>'<section class="item"><h3>'+esc(dateGroupTitle(date))+'</h3><table><tr><th>من</th><th>إلى</th></tr>'+items.map(x=>'<tr><td>'+esc(formatTime(x.start_time))+'</td><td>'+esc(formatTime(x.end_time))+'</td></tr>').join('')+'</table></section>').join(''):'لا توجد مواعيد منشورة.';
 }
