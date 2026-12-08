@@ -232,33 +232,87 @@ document.addEventListener('pointerdown',()=>{if(!audioContext)unlockAlertAudio()
 $('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChatMessage();}});
 const VAPID_PUBLIC_KEY='BDxra9JJylBQw-R-6hNXQEUiNTW_4A7-i56FkxZld7hbpt3YUB3GLpXr-41wW6LJGsHtKziEdyJWRO3VtPldznM';
 function urlBase64ToUint8Array(base64String){const padding='='.repeat((4-base64String.length%4)%4);const base64=(base64String+padding).replace(/-/g,'+').replace(/_/g,'/');const raw=atob(base64),output=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)output[i]=raw.charCodeAt(i);return output;}
-function setPushGate(enabled){
+function setPushGate(enabled,statusText=''){
  const input=$('chatInput'),send=$('sendChat'),button=$('enableAlerts'),gate=$('pushGate');
- if(input)input.disabled=!enabled;if(send)send.disabled=!enabled;
+ if(input)input.disabled=!enabled;
+ if(send)send.disabled=!enabled;
  if(button)button.textContent=enabled?'الإشعارات مفعّلة ✓':'تفعيل الإشعارات لاستعمال المحادثة';
  if(gate)gate.classList.toggle('hidden',enabled);
- if(!enabled){$('pushGateStatus').textContent='يجب السماح بإشعارات الموقع من المتصفح. إذا سبق أن رفضت، افتح إعدادات الموقع في Chrome واسمح بالإشعارات.';msg('chatStatus','فعّل إشعارات الجهاز أولاً حتى تتمكن من استخدام التطبيق والمحادثة.');}
+ if(statusText)$('pushGateStatus').textContent=statusText;
+ if(enabled)msg('chatStatus','الإشعارات مفعّلة على هذا الجهاز.');
 }
-async function savePushSubscription(subscription){const json=subscription.toJSON(),keys=json.keys||{};if(!json.endpoint||!keys.p256dh||!keys.auth)throw new Error('تعذر قراءة بيانات اشتراك الإشعارات.');const {error}=await db.from('push_subscriptions').upsert({user_id:currentUser.id,endpoint:json.endpoint,p256dh:keys.p256dh,auth:keys.auth},{onConflict:'endpoint'});if(error)throw error;}
-async function enablePushNotifications(){
- if(!('serviceWorker'in navigator)||!('PushManager'in window)||!('Notification'in window))throw new Error('هذا المتصفح لا يدعم إشعارات الخلفية. افتح التطبيق في Chrome وحدّثه.');
+async function savePushSubscription(subscription){
+ const json=subscription.toJSON(),keys=json.keys||{};
+ if(!json.endpoint||!keys.p256dh||!keys.auth)throw new Error('تعذر قراءة بيانات اشتراك الإشعارات.');
+ const {error}=await db.from('push_subscriptions').upsert({user_id:currentUser.id,endpoint:json.endpoint,p256dh:keys.p256dh,auth:keys.auth},{onConflict:'endpoint'});
+ if(error)throw new Error('تم السماح بإشعارات المتصفح، لكن تعذر حفظ اشتراك الجهاز في قاعدة البيانات: '+error.message);
+}
+async function getOrCreatePushSubscription(){
+ if(!('serviceWorker'in navigator)||!('PushManager'in window)||!('Notification'in window))throw new Error('هذا المتصفح لا يدعم إشعارات الخلفية. افتح التطبيق في Chrome.');
  if(!window.isSecureContext)throw new Error('يجب فتح التطبيق من رابط HTTPS.');
- let permission=Notification.permission;if(permission!=='granted')permission=await Notification.requestPermission();
- if(permission!=='granted')throw new Error('لم يتم السماح بالإشعارات. افتح إعدادات الموقع في Chrome ثم فعّل الإشعارات.');
- const registration=await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready;
- let subscription=await registration.pushManager.getSubscription();if(!subscription)subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8Array(VAPID_PUBLIC_KEY)});
- await savePushSubscription(subscription);setPushGate(true);msg('chatStatus','تم تفعيل إشعارات الخلفية لهذا الجهاز.');
+ if(Notification.permission!=='granted')throw new Error('إذن إشعارات المتصفح غير ممنوح.');
+ const registration=await navigator.serviceWorker.register('./sw.js');
+ await navigator.serviceWorker.ready;
+ let subscription=await registration.pushManager.getSubscription();
+ if(!subscription){
+  subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8Array(VAPID_PUBLIC_KEY)});
+ }
+ await savePushSubscription(subscription);
+ return subscription;
+}
+async function enablePushNotifications(){
+ if(!('Notification'in window))throw new Error('هذا المتصفح لا يدعم إشعارات الجهاز.');
+ let permission=Notification.permission;
+ // لا نطلب الإذن مرة أخرى إذا كان المتصفح قد وافق عليه سابقاً.
+ if(permission==='default')permission=await Notification.requestPermission();
+ if(permission==='denied')throw new Error('سبق رفض إشعارات الموقع. افتح إعدادات الموقع في Chrome وغيّر الإشعارات إلى سماح؛ لن نعيد طلب الإذن من داخل الصفحة.');
+ if(permission!=='granted')throw new Error('لم يمنح المتصفح إذن الإشعارات.');
+ await getOrCreatePushSubscription();
+ setPushGate(true);
+ msg('chatStatus','تم تفعيل الإشعارات لهذا الجهاز. لن نطلب موافقتك مرة أخرى ما دام إذن الموقع محفوظاً في المتصفح.');
 }
 async function refreshPushGate(){
- if(!currentUser)return;let active=false;
- if('serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window&&Notification.permission==='granted'){
-  try{const registration=await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready;const subscription=await registration.pushManager.getSubscription();if(subscription){await savePushSubscription(subscription);active=true;}}catch(error){console.warn('Push subscription check:',error);}
+ if(!currentUser)return;
+ if(!('Notification'in window)){
+  setPushGate(false,'هذا المتصفح لا يدعم إشعارات الجهاز. افتح التطبيق في Chrome.');
+  return;
  }
- setPushGate(active);
- if(!active){$('topNotificationText').textContent='فعّل الإشعارات للمتابعة واستخدام التطبيق.';$('topNotification').classList.remove('hidden');}
+ if(Notification.permission==='denied'){
+  setPushGate(false,'إذن الإشعارات مرفوض من إعدادات المتصفح. افتح إعدادات الموقع في Chrome وغيّره إلى سماح.');
+  return;
+ }
+ if(Notification.permission==='default'){
+  setPushGate(false,'اضغط تفعيل الإشعارات مرة واحدة، ثم اختر «سماح» من المتصفح.');
+  return;
+ }
+ // الإذن ممنوح مسبقاً: نعيد استخدام الاشتراك أو ننشئه تلقائياً دون نافذة موافقة جديدة.
+ try{
+  await getOrCreatePushSubscription();
+  setPushGate(true);
+ }catch(error){
+  console.warn('Push subscription check:',error);
+  setPushGate(false,'إذن الإشعارات ممنوح بالفعل، ولا نحتاج إلى موافقة جديدة. لكن تعذر تجهيز اشتراك الإشعارات: '+(error.message||'خطأ غير معروف')+' أعد تحميل الصفحة، وإذا استمر الخطأ أرسل هذه الرسالة للمساعدة.');
+ }
 }
-async function requestPushFromButton(){try{unlockAlertAudio();$('pushGateBtn').disabled=true;$('enableAlerts').disabled=true;await enablePushNotifications();playAlertSound();$('topNotification').classList.add('hidden');}catch(error){$('pushGateStatus').textContent=error.message||'تعذر تفعيل الإشعارات.';msg('chatStatus',$('pushGateStatus').textContent);}finally{$('pushGateBtn').disabled=false;$('enableAlerts').disabled=false;}}
+async function requestPushFromButton(){
+ try{
+  unlockAlertAudio();
+  $('pushGateBtn').disabled=true;
+  $('enableAlerts').disabled=true;
+  await enablePushNotifications();
+  playAlertSound();
+  $('topNotification').classList.add('hidden');
+ }catch(error){
+  const message=error.message||'تعذر تفعيل الإشعارات.';
+  $('pushGateStatus').textContent=message;
+  msg('chatStatus',message);
+ }finally{
+  $('pushGateBtn').disabled=false;
+  $('enableAlerts').disabled=false;
+ }
+}
 $('pushGateBtn').onclick=requestPushFromButton;
+$('enableAlerts').onclick=requestPushFromButton;
 $('enableAlerts').onclick=requestPushFromButton;
 
 
