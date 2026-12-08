@@ -6,10 +6,13 @@
 <link rel="manifest" href="manifest.webmanifest"><title>تطبيق الخلوة الشرعية</title>
 <style>
 :root{--green:#17634d;--bg:#f4f6f5;--red:#b42318}*{box-sizing:border-box}body{margin:0;font-family:system-ui,Tahoma,sans-serif;background:var(--bg);color:#18211e}header{background:#173b32;color:white;padding:18px 14px;text-align:center}header h1{font-size:22px;margin:0 0 6px}header p{margin:0;font-size:13px}nav{display:flex;gap:8px;padding:12px;max-width:900px;margin:auto}button{border:0;border-radius:10px;padding:11px 14px;font:inherit;cursor:pointer;background:var(--green);color:white}nav button{flex:1}.secondary{background:#e4ece8;color:#173b32}.danger{background:var(--red)}main{max-width:900px;margin:auto;padding:12px}.card{background:white;border:1px solid #e0e7e3;border-radius:14px;padding:15px;margin:10px 0;box-shadow:0 2px 8px #10251a0a}h2{font-size:19px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}label{display:block;font-size:13px;margin:7px 0 4px;color:#40514a}input,select,textarea{width:100%;padding:11px;border:1px solid #cbd7d1;border-radius:9px;font:inherit;background:white}input[type=checkbox]{width:auto}textarea{min-height:70px}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.row button{flex:1}.item{border:1px solid #e2e8e4;border-radius:10px;padding:12px;margin:9px 0}.item h3{font-size:15px;margin:0 0 8px;color:#17634d;background:#eef5f1;padding:8px;border-radius:8px}.muted{color:#65736c;font-size:13px}.pill{display:inline-block;padding:3px 9px;border-radius:20px;background:#e7f3ed;color:#17634d;font-size:12px}.hidden{display:none!important}.notice{background:#fff7e6;border:1px solid #f1d69b;padding:10px;border-radius:10px;font-size:13px}table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid #e5eae7;text-align:right;font-size:14px}footer{text-align:center;color:#78857e;font-size:12px;padding:22px}.linkbtn{background:none;color:#17634d;padding:8px;text-decoration:underline}.date-toggle{width:100%;margin:8px 0;background:#e4ece8;color:#173b32;font-weight:700;border:1px solid #cbd7d1}.date-view{margin-top:10px}.date-view.hidden{display:none!important}.archive-card{border:1px solid #d6e4dc;background:#f8fbf9;border-radius:10px;padding:12px;margin:9px 0}.archive-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.archive-actions button{flex:1}.chat-messages{height:320px;overflow:auto;border:1px solid #dce6e0;border-radius:10px;padding:10px;background:#f8fbf9}.chat-msg{max-width:88%;background:#e8f2ed;border-radius:12px;padding:9px 11px;margin:8px 0}.chat-msg.mine{margin-right:auto;background:#dcefe5}.chat-meta{font-size:11px;color:#65736c;margin-bottom:4px}.chat-body{white-space:pre-wrap;overflow-wrap:anywhere}.toast{position:fixed;z-index:9999;top:12px;left:12px;right:12px;max-width:650px;margin:auto;background:#173b32;color:white;padding:14px 16px;border-radius:12px;box-shadow:0 5px 22px #0003}.toast.hidden{display:none!important}.top-notification{position:fixed;top:0;left:0;right:0;z-index:10000;background:#fff1c2;color:#4b3500;border-bottom:2px solid #e0ad28;padding:11px 12px;display:flex;align-items:center;gap:8px;box-shadow:0 3px 12px #0002;font-weight:700}.top-notification.hidden{display:none!important}.top-notification span{flex:1}.notice-open{background:#17634d;padding:7px 10px;font-size:13px}.notice-close{background:transparent;color:#4b3500;font-size:22px;padding:2px 8px}
+
+.push-gate{position:fixed;inset:0;z-index:20000;background:#10251acc;display:flex;align-items:center;justify-content:center;padding:18px}.push-gate.hidden{display:none!important}.push-gate-card{width:min(100%,460px);background:#fff;border-radius:18px;padding:22px;text-align:center;box-shadow:0 12px 40px #0005}.push-gate-card h2{color:#173b32}.push-gate-card p{line-height:1.8;color:#53635b}.push-gate-card button{width:100%;margin-top:10px}
 </style>
 </head>
 <body>
 <header><h1>تطبيق الخلوة الشرعية</h1><p id="headerSub">إدارة السجن · المستلمون بالسجن</p></header>
+<div id="pushGate" class="push-gate hidden" role="dialog" aria-modal="true" aria-labelledby="pushGateTitle"><div class="push-gate-card"><h2 id="pushGateTitle">تفعيل الإشعارات مطلوب</h2><p>للمتابعة واستخدام التطبيق، فعّل إشعارات الهاتف حتى تصلك رسائل المجموعة وتنبيهات حضور الزوجة. اضغط الزر ثم اختر «سماح» عندما يطلب المتصفح ذلك.</p><button type="button" id="pushGateBtn">تفعيل الإشعارات والمتابعة</button><p id="pushGateStatus" class="muted"></p></div></div>
 <div id="topNotification" class="top-notification hidden" role="status" aria-live="assertive"><span id="topNotificationText"></span><button type="button" id="openChatFromNotice" class="notice-open">فتح المحادثة</button><button type="button" id="closeTopNotification" class="notice-close" aria-label="إغلاق">×</button></div>
 <nav id="tabs"><button id="adminTab">إدارة السجن</button><button class="secondary" id="publicTab">المستلمون بالسجن</button></nav>
 <main>
@@ -60,7 +63,7 @@ async function enterApp(){
  currentUser=(await db.auth.getUser()).data.user;if(!currentUser){showLogin();return;}
  role=await checkRole();if(!['admin','recipient'].includes(role)){await db.auth.signOut();throw new Error('هذا الحساب غير مخصص لإدارة السجن أو للمستلمين.');}
  if(recipientsOnly&&role!=='recipient'){await db.auth.signOut();throw new Error('هذا الرابط مخصص لحساب المستلمين فقط.');}
- await loadData();hideAll();$(role==='admin'?'admin':'public').classList.remove('hidden');$('sharedTools').classList.remove('hidden');$('headerSub').textContent=role==='admin'?'إدارة السجن':'واجهة المستلمين بالسجن';$('tabs').classList.toggle('hidden',recipientsOnly);if(role==='admin')renderAdmin();renderPublic();await startSharedRealtime();await loadChatMessages();
+ await loadData();hideAll();$(role==='admin'?'admin':'public').classList.remove('hidden');$('sharedTools').classList.remove('hidden');$('headerSub').textContent=role==='admin'?'إدارة السجن':'واجهة المستلمين بالسجن';$('tabs').classList.toggle('hidden',recipientsOnly);if(role==='admin')renderAdmin();renderPublic();await startSharedRealtime();await loadChatMessages();await refreshPushGate();
 }
 $('adminTab').onclick=()=>{if(recipientsOnly)return;if(role==='admin'){hideAll();$('admin').classList.remove('hidden');}else showLogin();};
 $('publicTab').onclick=()=>{if(role==='recipient'){hideAll();$('public').classList.remove('hidden');renderPublic();}else showLogin();};
@@ -216,6 +219,8 @@ function renderChatMessages(){
 }
 async function sendChatMessage(){
  const input=$('chatInput'),body=input.value.trim();if(!body)return;if(!currentUser||!['admin','recipient'].includes(role))return;
+ if(!('Notification'in window)||Notification.permission!=='granted'){setPushGate(false);return;}
+ const pushReg=await navigator.serviceWorker.getRegistration();if(!pushReg||!(await pushReg.pushManager.getSubscription())){setPushGate(false);return;}
  $('sendChat').disabled=true;msg('chatStatus','جارٍ إرسال الرسالة...');
  const {error}=await db.from('prison_messages').insert({body});$('sendChat').disabled=false;
  if(error){msg('chatStatus','تعذر إرسال الرسالة: '+error.message);return;}input.value='';msg('chatStatus','تم إرسال الرسالة.');await loadChatMessages();
@@ -225,9 +230,38 @@ $('chatMessages').addEventListener('click',markChatSeen);
 $('chatInput').addEventListener('focus',markChatSeen);
 document.addEventListener('pointerdown',()=>{if(!audioContext)unlockAlertAudio();},{once:true});
 $('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChatMessage();}});
-$('enableAlerts').onclick=async()=>{
- try{unlockAlertAudio();if('Notification'in window){const p=await Notification.requestPermission();if(p==='granted')msg('chatStatus','تم السماح بإشعارات الجهاز والصوت. اترك التطبيق مفتوحاً لاستقبال التنبيهات الفورية.');else msg('chatStatus','لم تسمح بإشعارات الجهاز؛ ستظهر التنبيهات أعلى التطبيق عند فتحه.');}else msg('chatStatus','هذا المتصفح لا يدعم إشعارات الجهاز؛ ستظهر التنبيهات أعلى التطبيق عند فتحه.');playAlertSound();}catch(e){msg('chatStatus','تعذر تفعيل الإشعارات في هذا الجهاز.');}
-};
+const VAPID_PUBLIC_KEY='BDxra9JJylBQw-R-6hNXQEUiNTW_4A7-i56FkxZld7hbpt3YUB3GLpXr-41wW6LJGsHtKziEdyJWRO3VtPldznM';
+function urlBase64ToUint8Array(base64String){const padding='='.repeat((4-base64String.length%4)%4);const base64=(base64String+padding).replace(/-/g,'+').replace(/_/g,'/');const raw=atob(base64),output=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)output[i]=raw.charCodeAt(i);return output;}
+function setPushGate(enabled){
+ const input=$('chatInput'),send=$('sendChat'),button=$('enableAlerts'),gate=$('pushGate');
+ if(input)input.disabled=!enabled;if(send)send.disabled=!enabled;
+ if(button)button.textContent=enabled?'الإشعارات مفعّلة ✓':'تفعيل الإشعارات لاستعمال المحادثة';
+ if(gate)gate.classList.toggle('hidden',enabled);
+ if(!enabled){$('pushGateStatus').textContent='يجب السماح بإشعارات الموقع من المتصفح. إذا سبق أن رفضت، افتح إعدادات الموقع في Chrome واسمح بالإشعارات.';msg('chatStatus','فعّل إشعارات الجهاز أولاً حتى تتمكن من استخدام التطبيق والمحادثة.');}
+}
+async function savePushSubscription(subscription){const json=subscription.toJSON(),keys=json.keys||{};if(!json.endpoint||!keys.p256dh||!keys.auth)throw new Error('تعذر قراءة بيانات اشتراك الإشعارات.');const {error}=await db.from('push_subscriptions').upsert({user_id:currentUser.id,endpoint:json.endpoint,p256dh:keys.p256dh,auth:keys.auth},{onConflict:'endpoint'});if(error)throw error;}
+async function enablePushNotifications(){
+ if(!('serviceWorker'in navigator)||!('PushManager'in window)||!('Notification'in window))throw new Error('هذا المتصفح لا يدعم إشعارات الخلفية. افتح التطبيق في Chrome وحدّثه.');
+ if(!window.isSecureContext)throw new Error('يجب فتح التطبيق من رابط HTTPS.');
+ let permission=Notification.permission;if(permission!=='granted')permission=await Notification.requestPermission();
+ if(permission!=='granted')throw new Error('لم يتم السماح بالإشعارات. افتح إعدادات الموقع في Chrome ثم فعّل الإشعارات.');
+ const registration=await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready;
+ let subscription=await registration.pushManager.getSubscription();if(!subscription)subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8Array(VAPID_PUBLIC_KEY)});
+ await savePushSubscription(subscription);setPushGate(true);msg('chatStatus','تم تفعيل إشعارات الخلفية لهذا الجهاز.');
+}
+async function refreshPushGate(){
+ if(!currentUser)return;let active=false;
+ if('serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window&&Notification.permission==='granted'){
+  try{const registration=await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready;const subscription=await registration.pushManager.getSubscription();if(subscription){await savePushSubscription(subscription);active=true;}}catch(error){console.warn('Push subscription check:',error);}
+ }
+ setPushGate(active);
+ if(!active){$('topNotificationText').textContent='فعّل الإشعارات للمتابعة واستخدام التطبيق.';$('topNotification').classList.remove('hidden');}
+}
+async function requestPushFromButton(){try{unlockAlertAudio();$('pushGateBtn').disabled=true;$('enableAlerts').disabled=true;await enablePushNotifications();playAlertSound();$('topNotification').classList.add('hidden');}catch(error){$('pushGateStatus').textContent=error.message||'تعذر تفعيل الإشعارات.';msg('chatStatus',$('pushGateStatus').textContent);}finally{$('pushGateBtn').disabled=false;$('enableAlerts').disabled=false;}}
+$('pushGateBtn').onclick=requestPushFromButton;
+$('enableAlerts').onclick=requestPushFromButton;
+
+
 async function startSharedRealtime(){
  if(chatChannel)await db.removeChannel(chatChannel);if(coupleChannel)await db.removeChannel(coupleChannel);
  chatChannel=db.channel('prison-group-chat').on('postgres_changes',{event:'INSERT',schema:'public',table:'prison_messages'},payload=>{
