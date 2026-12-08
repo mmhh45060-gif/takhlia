@@ -5,11 +5,12 @@
 <meta name="theme-color" content="#173b32"><meta name="description" content="تطبيق الخلوة الشرعية لإدارة السجن والمستلمين">
 <link rel="manifest" href="manifest.webmanifest"><title>تطبيق الخلوة الشرعية</title>
 <style>
-:root{--green:#17634d;--bg:#f4f6f5;--red:#b42318}*{box-sizing:border-box}body{margin:0;font-family:system-ui,Tahoma,sans-serif;background:var(--bg);color:#18211e}header{background:#173b32;color:white;padding:18px 14px;text-align:center}header h1{font-size:22px;margin:0 0 6px}header p{margin:0;font-size:13px}nav{display:flex;gap:8px;padding:12px;max-width:900px;margin:auto}button{border:0;border-radius:10px;padding:11px 14px;font:inherit;cursor:pointer;background:var(--green);color:white}nav button{flex:1}.secondary{background:#e4ece8;color:#173b32}.danger{background:var(--red)}main{max-width:900px;margin:auto;padding:12px}.card{background:white;border:1px solid #e0e7e3;border-radius:14px;padding:15px;margin:10px 0;box-shadow:0 2px 8px #10251a0a}h2{font-size:19px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}label{display:block;font-size:13px;margin:7px 0 4px;color:#40514a}input,select,textarea{width:100%;padding:11px;border:1px solid #cbd7d1;border-radius:9px;font:inherit;background:white}input[type=checkbox]{width:auto}textarea{min-height:70px}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.row button{flex:1}.item{border:1px solid #e2e8e4;border-radius:10px;padding:12px;margin:9px 0}.item h3{font-size:15px;margin:0 0 8px;color:#17634d;background:#eef5f1;padding:8px;border-radius:8px}.muted{color:#65736c;font-size:13px}.pill{display:inline-block;padding:3px 9px;border-radius:20px;background:#e7f3ed;color:#17634d;font-size:12px}.hidden{display:none!important}.notice{background:#fff7e6;border:1px solid #f1d69b;padding:10px;border-radius:10px;font-size:13px}table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid #e5eae7;text-align:right;font-size:14px}footer{text-align:center;color:#78857e;font-size:12px;padding:22px}.linkbtn{background:none;color:#17634d;padding:8px;text-decoration:underline}.date-toggle{width:100%;margin:8px 0;background:#e4ece8;color:#173b32;font-weight:700;border:1px solid #cbd7d1}.date-view{margin-top:10px}.date-view.hidden{display:none!important}.archive-card{border:1px solid #d6e4dc;background:#f8fbf9;border-radius:10px;padding:12px;margin:9px 0}.archive-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.archive-actions button{flex:1}.chat-messages{height:320px;overflow:auto;border:1px solid #dce6e0;border-radius:10px;padding:10px;background:#f8fbf9}.chat-msg{max-width:88%;background:#e8f2ed;border-radius:12px;padding:9px 11px;margin:8px 0}.chat-msg.mine{margin-right:auto;background:#dcefe5}.chat-meta{font-size:11px;color:#65736c;margin-bottom:4px}.chat-body{white-space:pre-wrap;overflow-wrap:anywhere}.toast{position:fixed;z-index:9999;top:12px;left:12px;right:12px;max-width:650px;margin:auto;background:#173b32;color:white;padding:14px 16px;border-radius:12px;box-shadow:0 5px 22px #0003}.toast.hidden{display:none!important}
+:root{--green:#17634d;--bg:#f4f6f5;--red:#b42318}*{box-sizing:border-box}body{margin:0;font-family:system-ui,Tahoma,sans-serif;background:var(--bg);color:#18211e}header{background:#173b32;color:white;padding:18px 14px;text-align:center}header h1{font-size:22px;margin:0 0 6px}header p{margin:0;font-size:13px}nav{display:flex;gap:8px;padding:12px;max-width:900px;margin:auto}button{border:0;border-radius:10px;padding:11px 14px;font:inherit;cursor:pointer;background:var(--green);color:white}nav button{flex:1}.secondary{background:#e4ece8;color:#173b32}.danger{background:var(--red)}main{max-width:900px;margin:auto;padding:12px}.card{background:white;border:1px solid #e0e7e3;border-radius:14px;padding:15px;margin:10px 0;box-shadow:0 2px 8px #10251a0a}h2{font-size:19px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}label{display:block;font-size:13px;margin:7px 0 4px;color:#40514a}input,select,textarea{width:100%;padding:11px;border:1px solid #cbd7d1;border-radius:9px;font:inherit;background:white}input[type=checkbox]{width:auto}textarea{min-height:70px}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.row button{flex:1}.item{border:1px solid #e2e8e4;border-radius:10px;padding:12px;margin:9px 0}.item h3{font-size:15px;margin:0 0 8px;color:#17634d;background:#eef5f1;padding:8px;border-radius:8px}.muted{color:#65736c;font-size:13px}.pill{display:inline-block;padding:3px 9px;border-radius:20px;background:#e7f3ed;color:#17634d;font-size:12px}.hidden{display:none!important}.notice{background:#fff7e6;border:1px solid #f1d69b;padding:10px;border-radius:10px;font-size:13px}table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid #e5eae7;text-align:right;font-size:14px}footer{text-align:center;color:#78857e;font-size:12px;padding:22px}.linkbtn{background:none;color:#17634d;padding:8px;text-decoration:underline}.date-toggle{width:100%;margin:8px 0;background:#e4ece8;color:#173b32;font-weight:700;border:1px solid #cbd7d1}.date-view{margin-top:10px}.date-view.hidden{display:none!important}.archive-card{border:1px solid #d6e4dc;background:#f8fbf9;border-radius:10px;padding:12px;margin:9px 0}.archive-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.archive-actions button{flex:1}.chat-messages{height:320px;overflow:auto;border:1px solid #dce6e0;border-radius:10px;padding:10px;background:#f8fbf9}.chat-msg{max-width:88%;background:#e8f2ed;border-radius:12px;padding:9px 11px;margin:8px 0}.chat-msg.mine{margin-right:auto;background:#dcefe5}.chat-meta{font-size:11px;color:#65736c;margin-bottom:4px}.chat-body{white-space:pre-wrap;overflow-wrap:anywhere}.toast{position:fixed;z-index:9999;top:12px;left:12px;right:12px;max-width:650px;margin:auto;background:#173b32;color:white;padding:14px 16px;border-radius:12px;box-shadow:0 5px 22px #0003}.toast.hidden{display:none!important}.top-notification{position:sticky;top:0;z-index:10000;background:#fff1c2;color:#4b3500;border-bottom:2px solid #e0ad28;padding:11px 12px;display:flex;align-items:center;gap:8px;box-shadow:0 3px 12px #0002;font-weight:700}.top-notification.hidden{display:none!important}.top-notification span{flex:1}.notice-open{background:#17634d;padding:7px 10px;font-size:13px}.notice-close{background:transparent;color:#4b3500;font-size:22px;padding:2px 8px}
 </style>
 </head>
 <body>
 <header><h1>تطبيق الخلوة الشرعية</h1><p id="headerSub">إدارة السجن · المستلمون بالسجن</p></header>
+<div id="topNotification" class="top-notification hidden" role="status" aria-live="assertive"><span id="topNotificationText"></span><button type="button" id="openChatFromNotice" class="notice-open">فتح المحادثة</button><button type="button" id="closeTopNotification" class="notice-close" aria-label="إغلاق">×</button></div>
 <nav id="tabs"><button id="adminTab">إدارة السجن</button><button class="secondary" id="publicTab">المستلمون بالسجن</button></nav>
 <main>
 <section id="login" class="card hidden"><h2 id="loginTitle">تسجيل الدخول</h2><p class="muted" id="loginHint">أدخل البريد الإلكتروني وكلمة المرور المخصصة لك.</p>
@@ -38,7 +39,7 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id),params=new URLSearchParams(location.search),recipientsOnly=params.get('view')==='recipients';
 let currentUser=null,role=null,coupleRow=null,archivedCouples=[],recipients=[],bookings=[],privateNoteId=null;
 let adminRecipientSelectedDate='',publicRecipientSelectedDate='',adminCoupleSelectedDate='',publicCoupleSelectedDate='';
-let chatChannel=null,coupleChannel=null,chatMessages=[],audioContext=null;
+let chatChannel=null,coupleChannel=null,chatMessages=[],audioContext=null,noticeTimer=null,chatLastSeenAt=0;
 const days=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function msg(id,s){$(id).textContent=s||'';}
@@ -166,18 +167,40 @@ async function removeCouplePermanently(id){
 window.deleteCouple=async(id)=>{if(role!=='admin'||!id)return;if(!confirm('هل تريد حذف بيانات هذا الطلب نهائياً؟ لا يمكن التراجع.'))return;try{await removeCouplePermanently(id);await loadData();renderAdmin();renderPublic();alert('تم حذف بيانات الطلب نهائياً.');}catch(e){alert('تعذر الحذف: '+e.message);}};
 window.deleteArchivedCouple=async(id)=>{if(role!=='admin'||!id)return;if(!confirm('حذف هذا الطلب من الأرشيف نهائياً؟ لا يمكن استعادته.'))return;try{await removeCouplePermanently(id);await loadData();renderAdmin();renderPublic();alert('تم حذف الطلب من الأرشيف نهائياً.');}catch(e){alert('تعذر الحذف: '+e.message);}};
 async function deleteAllArchived(){if(role!=='admin')return;if(!archivedCouples.length){alert('الأرشيف فارغ.');return;}if(!confirm('سيتم حذف جميع الطلبات المؤرشفة نهائياً، ولا يمكن التراجع. هل أنت متأكد؟'))return;try{for(const c of [...archivedCouples])await removeCouplePermanently(c.id);await loadData();renderAdmin();renderPublic();alert('تم حذف جميع ملفات الأرشيف نهائياً.');}catch(e){alert('تعذر إكمال الحذف: '+e.message);}}
+function showTopNotification(text,kind='message'){
+ const bar=$('topNotification'),label=$('topNotificationText');if(!bar||!label)return;
+ label.textContent=(kind==='arrival'?'🔔 ':'💬 ')+text;bar.classList.remove('hidden');
+ if(noticeTimer)clearTimeout(noticeTimer);
+ noticeTimer=setTimeout(()=>bar.classList.add('hidden'),12000);
+}
+function sendDeviceNotification(title,body){
+ if('Notification'in window&&Notification.permission==='granted'){
+  try{const n=new Notification(title,{body,tag:'takhlia-'+title});n.onclick=()=>{window.focus();$('chatMessages')?.scrollIntoView({behavior:'smooth',block:'center'});n.close();};}catch(e){console.warn('Device notification unavailable',e);}
+ }
+}
+function unlockAlertAudio(){
+ try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioContext=audioContext||new AC();if(audioContext.state==='suspended')audioContext.resume();}catch(e){console.warn(e);}
+}
+$('openChatFromNotice').onclick=()=>{$('chatMessages')?.scrollIntoView({behavior:'smooth',block:'center'});$('chatInput')?.focus();$('topNotification').classList.add('hidden');};
+$('closeTopNotification').onclick=()=>$('topNotification').classList.add('hidden');
 function playAlertSound(){
  try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioContext=audioContext||new AC();if(audioContext.state==='suspended')audioContext.resume();const osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.type='sine';osc.frequency.setValueAtTime(880,audioContext.currentTime);osc.frequency.setValueAtTime(660,audioContext.currentTime+0.18);gain.gain.setValueAtTime(0.0001,audioContext.currentTime);gain.gain.exponentialRampToValueAtTime(0.22,audioContext.currentTime+0.03);gain.gain.exponentialRampToValueAtTime(0.0001,audioContext.currentTime+0.42);osc.connect(gain);gain.connect(audioContext.destination);osc.start();osc.stop(audioContext.currentTime+0.44);}catch(e){console.warn('Audio alert unavailable',e);}
 }
 function showArrivalNotice(c){
- const t=$('arrivalToast');if(!t)return;t.textContent='🔔 تنبيه: تم تسجيل حضور الزوجة للطلب الخاص بالزوج '+(c?.husband_name||'')+' والزوجة '+(c?.wife_name||'');t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),9000);
- if('Notification'in window&&Notification.permission==='granted'){try{new Notification('حضور الزوجة',{body:'تم تسجيل حضور الزوجة للطلب: '+(c?.husband_name||'')});}catch(e){}}
+ const text='تم تسجيل حضور الزوجة للطلب: الزوج '+(c?.husband_name||'')+'، الزوجة '+(c?.wife_name||'');
+ const t=$('arrivalToast');if(t){t.textContent='🔔 تنبيه: '+text;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),9000);}
+ showTopNotification(text,'arrival');sendDeviceNotification('حضور الزوجة',text);playAlertSound();
 }
 async function loadChatMessages(){
  const box=$('chatMessages');if(!box||!currentUser)return;
  const {data,error}=await db.from('prison_messages').select('*').order('created_at',{ascending:false}).limit(100);
  if(error){box.innerHTML='<p class="muted">تعذر تحميل المحادثة: '+esc(error.message)+'</p>';return;}
  chatMessages=(data||[]).reverse();renderChatMessages();
+ const key='takhlia_chat_seen_'+(currentUser?.id||'guest');
+ let previous=null;try{const saved=localStorage.getItem(key);if(saved!==null)previous=Number(saved);}catch(e){}
+ const unseen=previous===null?[]:chatMessages.filter(m=>m.sender_id!==currentUser?.id&&new Date(m.created_at).getTime()>previous);
+ if(unseen.length){const latest=unseen[unseen.length-1];showTopNotification('لديك '+unseen.length+' رسالة جديدة في المجموعة. آخر رسالة من '+(latest.sender_email||'أحد المستلمين'));sendDeviceNotification('رسائل جديدة في مجموعة الخلوة','لديك '+unseen.length+' رسالة جديدة.');}
+ try{localStorage.setItem(key,String(Date.now()));}catch(e){}
 }
 function renderChatMessages(){
  const box=$('chatMessages');if(!box)return;
@@ -191,14 +214,15 @@ async function sendChatMessage(){
  if(error){msg('chatStatus','تعذر إرسال الرسالة: '+error.message);return;}input.value='';msg('chatStatus','تم إرسال الرسالة.');await loadChatMessages();
 }
 $('sendChat').onclick=sendChatMessage;
+document.addEventListener('pointerdown',()=>{if(!audioContext)unlockAlertAudio();},{once:true});
 $('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChatMessage();}});
 $('enableAlerts').onclick=async()=>{
- try{if('Notification'in window){const p=await Notification.requestPermission();if(p==='granted')msg('chatStatus','تم تفعيل إشعارات الحضور.');else msg('chatStatus','لم يتم السماح بإشعارات الجهاز؛ سيبقى التنبيه داخل التطبيق عند فتحه.');}else msg('chatStatus','هذا المتصفح لا يدعم إشعارات الجهاز؛ سيبقى التنبيه داخل التطبيق.');playAlertSound();}catch(e){msg('chatStatus','تعذر تفعيل الإشعارات في هذا الجهاز.');}
+ try{unlockAlertAudio();if('Notification'in window){const p=await Notification.requestPermission();if(p==='granted')msg('chatStatus','تم السماح بإشعارات الجهاز والصوت. اترك التطبيق مفتوحاً لاستقبال التنبيهات الفورية.');else msg('chatStatus','لم تسمح بإشعارات الجهاز؛ ستظهر التنبيهات أعلى التطبيق عند فتحه.');}else msg('chatStatus','هذا المتصفح لا يدعم إشعارات الجهاز؛ ستظهر التنبيهات أعلى التطبيق عند فتحه.');playAlertSound();}catch(e){msg('chatStatus','تعذر تفعيل الإشعارات في هذا الجهاز.');}
 };
 async function startSharedRealtime(){
  if(chatChannel)await db.removeChannel(chatChannel);if(coupleChannel)await db.removeChannel(coupleChannel);
  chatChannel=db.channel('prison-group-chat').on('postgres_changes',{event:'INSERT',schema:'public',table:'prison_messages'},payload=>{
-  const m=payload.new;if(!m)return;if(!chatMessages.some(x=>x.id===m.id)){chatMessages.push(m);if(chatMessages.length>100)chatMessages.shift();renderChatMessages();if(m.sender_id!==currentUser?.id){playAlertSound();msg('chatStatus','وصلت رسالة جديدة من '+(m.sender_email||'أحد أعضاء المجموعة'));}}
+  const m=payload.new;if(!m)return;if(!chatMessages.some(x=>x.id===m.id)){chatMessages.push(m);if(chatMessages.length>100)chatMessages.shift();renderChatMessages();if(m.sender_id!==currentUser?.id){const text='رسالة جديدة من '+(m.sender_email||'أحد أعضاء المجموعة')+' في المحادثة الجماعية';showTopNotification(text,'message');sendDeviceNotification('رسالة جديدة في مجموعة الخلوة',text);playAlertSound();msg('chatStatus','وصلت رسالة جديدة من '+(m.sender_email||'أحد أعضاء المجموعة'));}}
  }).subscribe();
  coupleChannel=db.channel('wife-arrival-alerts').on('postgres_changes',{event:'UPDATE',schema:'public',table:'couples'},async payload=>{
   const oldV=payload.old?.wife_arrived,newV=payload.new?.wife_arrived;
