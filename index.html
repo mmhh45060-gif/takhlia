@@ -53,7 +53,7 @@ const SUPABASE_URL='https://nabuqqdlljaabhiyvssl.supabase.co';
 const SUPABASE_KEY='sb_publishable_XFOgDLi8NSYmCkKCdJ3HeQ_87-rWSej';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id),params=new URLSearchParams(location.search),recipientsOnly=params.get('view')==='recipients',prisonerOnly=params.get('view')==='prisoner';
-let currentUser=null,role=null,coupleRow=null,archivedCouples=[],recipients=[],bookings=[],privateNoteId=null;
+let currentUser=null,role=null,coupleRow=null,allCouples=[],archivedCouples=[],recipients=[],bookings=[],privateNoteId=null;
 let editingRecipientAccountId=null,editingPrisonerAccountId=null;
 let adminRecipientSelectedDate='',publicRecipientSelectedDate='',adminCoupleSelectedDate='',publicCoupleSelectedDate='';
 let chatChannel=null,coupleChannel=null,chatMessages=[],audioContext=null,noticeTimer=null,chatLastSeenAt=0;
@@ -66,7 +66,7 @@ function showLogin(){hideAll();if(prisonerOnly){$('prisonerLogin').classList.rem
 async function checkRole(){const {data,error}=await db.rpc('current_app_role');if(error)throw error;return data;}
 async function loadData(){
  const c=await db.from('couples').select('*').order('created_at',{ascending:false});if(c.error)throw c.error;
- const coupleRows=c.data||[];archivedCouples=coupleRows.filter(x=>!!x.archived);coupleRow=coupleRows.find(x=>!x.archived)||null;
+ const coupleRows=c.data||[];allCouples=coupleRows;archivedCouples=coupleRows.filter(x=>!!x.archived);coupleRow=coupleRows.find(x=>!x.archived)||null;
  if(role==='admin'){
   privateNoteId=null;$('notes').value='';
   if(coupleRow){const n=await db.from('couple_private_notes').select('*').eq('couple_id',coupleRow.id).maybeSingle();if(n.error)throw n.error;privateNoteId=n.data?.id||null;$('notes').value=n.data?.note||'';}
@@ -483,6 +483,18 @@ window.toggleRecipientPortalAccount=async(id,active)=>{
  if(error){alert('تعذر تحديث الحساب: '+error.message);return;}
  await loadRecipientPortalAccounts();
 };
+function populatePrisonerCouples(){
+ const select=$('prisonerCoupleSelect');
+ if(!select)return;
+ const current=select.value;
+ const active=(allCouples||[]).filter(c=>!c.archived);
+ select.innerHTML='<option value="">اختر ملف السجين</option>'+active.map(c=>{
+  const label=[c.husband_name||'بدون اسم',c.file_number?'رقم الملف: '+c.file_number:'',c.wife_name?'الزوجة: '+c.wife_name:''].filter(Boolean).join(' — ');
+  return '<option value="'+esc(c.id)+'">'+esc(label)+'</option>';
+ }).join('');
+ if(current&&active.some(c=>String(c.id)===String(current)))select.value=current;
+}
+
 async function loadPrisonerPortalAccounts(){
  if(role!=='admin')return;const box=$('prisonerAccountsList');if(!box)return;
  box.textContent='جارٍ تحميل حسابات السجناء...';
