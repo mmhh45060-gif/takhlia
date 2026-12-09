@@ -573,7 +573,58 @@ $('adminCoupleDateBtn').onclick=()=>toggleDateView('adminCoupleDateBtn','adminCo
 $('publicCoupleDateBtn').onclick=()=>toggleDateView('publicCoupleDateBtn','publicCoupleDateView',()=>renderCoupleDateView('publicCoupleDateView'));
 $('adminRecipientsDateBtn').onclick=()=>toggleDateView('adminRecipientsDateBtn','recipientList',renderAdmin);
 $('publicRecipientsDateBtn').onclick=()=>toggleDateView('publicRecipientsDateBtn','publicRecipients',renderPublic);
-$('saveCouple').onclick=async()=>{const payload={husband_name:$('husband').value.trim(),file_number:$('fileNo').value.trim(),wife_name:$('wife').value.trim(),appointment_date:$('coupleAppointmentDate').value||null,status:$('status').value,published:$('couplePublished').checked};if(!payload.husband_name||!payload.file_number||!payload.wife_name){alert('أدخل اسم الزوج ورقم الملف واسم الزوجة.');return;}const q=editingCoupleId?await db.from('couples').update(payload).eq('id',editingCoupleId).select().single():await db.from('couples').insert(payload).select().single();if(q.error){alert(q.error.message);return;}coupleRow=q.data;const note=$('notes').value.trim();if(privateNoteId){const n=await db.from('couple_private_notes').update({note}).eq('id',privateNoteId);if(n.error)alert('تعذر حفظ الملاحظة: '+n.error.message);}else if(note){const n=await db.from('couple_private_notes').insert({couple_id:coupleRow.id,note}).select().single();if(n.error)alert('تعذر حفظ الملاحظة: '+n.error.message);else privateNoteId=n.data.id;}editingCoupleId=coupleRow.id;await loadData();alert('تم حفظ الطلب بنجاح');renderAdmin();renderPublic();};
+$('saveCouple').onclick=async()=>{
+ const payload={
+  husband_name:$('husband').value.trim(),
+  file_number:$('fileNo').value.trim(),
+  wife_name:$('wife').value.trim(),
+  appointment_date:$('coupleAppointmentDate').value||null,
+  status:$('status').value,
+  published:$('couplePublished').checked
+ };
+ if(!payload.husband_name||!payload.file_number||!payload.wife_name){
+  alert('أدخل اسم الزوج ورقم الملف واسم الزوجة.');
+  return;
+ }
+ const wasEditing=!!editingCoupleId;
+ const targetId=editingCoupleId;
+ let saveResult;
+ if(wasEditing){
+  saveResult=await db.from('couples').update(payload).eq('id',targetId);
+ }else{
+  // لا نطلب إرجاع الصف بعد الإدخال لتجنب خطأ single() مع سياسات RLS.
+  saveResult=await db.from('couples').insert(payload);
+ }
+ if(saveResult.error){
+  alert('تعذر حفظ بيانات الزوجين: '+saveResult.error.message);
+  return;
+ }
+ await loadData();
+ let savedCouple=targetId
+  ? (allCouples||[]).find(c=>String(c.id)===String(targetId))
+  : (allCouples||[]).find(c=>String(c.file_number||'')===String(payload.file_number));
+ if(!savedCouple){
+  alert('تم إرسال البيانات للحفظ، لكن تعذر قراءتها بعد الحفظ. حدّث الصفحة وتحقق من جدول الزوجين قبل إعادة الإضافة.');
+  renderAdmin();
+  renderPublic();
+  return;
+ }
+ coupleRow=savedCouple;
+ const note=$('notes').value.trim();
+ if(privateNoteId){
+  const n=await db.from('couple_private_notes').update({note}).eq('id',privateNoteId);
+  if(n.error)alert('تم حفظ بيانات الزوجين، لكن تعذر حفظ الملاحظة: '+n.error.message);
+ }else if(note){
+  // لا نستخدم select().single() هنا أيضاً.
+  const n=await db.from('couple_private_notes').insert({couple_id:savedCouple.id,note});
+  if(n.error)alert('تم حفظ بيانات الزوجين، لكن تعذر حفظ الملاحظة: '+n.error.message);
+ }
+ editingCoupleId=savedCouple.id;
+ await loadData();
+ alert('تم حفظ الطلب بنجاح');
+ renderAdmin();
+ renderPublic();
+};
 $('addRecipient').onclick=async()=>{const name=$('recipientName').value.trim(),start=$('recipientTime').value,end=$('recipientEndTime').value;if(!name||!start||!end){alert('أدخل الاسم ووقت البداية والنهاية');return;}const {error}=await db.from('weekly_recipients').insert({weekday:Number($('weekday').value),recipient_name:name,visit_date:$('recipientDate').value||null,start_time:start,end_time:end,published:$('recipientPublished').checked});if(error){alert(error.message);return;}await loadData();renderAdmin();renderPublic();$('recipientName').value='';};
 $('addBooking').onclick=async()=>{const d=$('bookingDate').value,s=$('startTime').value,e=$('endTime').value;if(!d||!s||!e||e<=s){alert('أدخل تاريخاً ووقتاً صحيحاً');return;}const {error}=await db.from('booking_slots').insert({slot_date:d,start_time:s,end_time:e,active:$('bookingActive').checked});if(error){alert(error.message);return;}await loadData();renderAdmin();renderPublic();};
 window.toggleRecipient=async(id,v)=>{const {error}=await db.from('weekly_recipients').update({published:v}).eq('id',id);if(error)alert(error.message);await loadData();renderAdmin();renderPublic();};
