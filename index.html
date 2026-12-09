@@ -15,10 +15,13 @@
 .service-menu .service-chat{background:#eaf3ee}
 .service-panel{margin-top:12px}
 .service-back{width:100%;margin-bottom:10px;background:#e4ece8;color:#173b32;font-weight:700}
+.ad-strip{display:flex;align-items:center;gap:10px;margin:8px auto 0;max-width:900px;padding:11px 14px;border-radius:10px;font-weight:700;box-shadow:0 2px 8px #10251a12;overflow:hidden}.ad-strip.hidden{display:none!important}.ad-strip .ad-label{white-space:nowrap;font-size:12px;padding:3px 8px;border-radius:20px;background:#ffffff55}.ad-strip .ad-text{flex:1;min-width:0;white-space:nowrap;animation:ad-marquee 18s linear infinite}@keyframes ad-marquee{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}@media(prefers-reduced-motion:reduce){.ad-strip .ad-text{animation:none;white-space:normal}}.ad-staff{background:#fff1c2;color:#624500;border:1px solid #e8c45e}.ad-shared{background:#dff3e8;color:#14563e;border:1px solid #a8d6bd}.ad-admin-box textarea{min-height:65px}.ad-admin-box{border:1px solid #dce6e0;border-radius:10px;padding:12px;margin:10px 0}
 </style>
 </head>
 <body>
 <header><h1>تطبيق الخلوة الشرعية</h1><p id="headerSub">إدارة السجن · المستلمون بالسجن</p></header>
+<div id="staffAdStrip" class="ad-strip ad-staff hidden" role="status"><span class="ad-label">إعلان الإدارة والمستلمين</span><span id="staffAdText" class="ad-text"></span></div>
+<div id="sharedAdStrip" class="ad-strip ad-shared hidden" role="status"><span class="ad-label">إعلان عام</span><span id="sharedAdText" class="ad-text"></span></div>
 <div id="pushGate" class="push-gate hidden" role="dialog" aria-modal="true" aria-labelledby="pushGateTitle"><div class="push-gate-card"><h2 id="pushGateTitle">تفعيل الإشعارات مطلوب</h2><p>للمتابعة واستخدام التطبيق، فعّل إشعارات الهاتف حتى تصلك رسائل المجموعة وتنبيهات حضور الزوجة. اضغط الزر ثم اختر «سماح» عندما يطلب المتصفح ذلك.</p><button type="button" id="pushGateBtn">تفعيل الإشعارات والمتابعة</button><p id="pushGateStatus" class="muted"></p></div></div>
 <div id="topNotification" class="top-notification hidden" role="status" aria-live="assertive"><span id="topNotificationText"></span><button type="button" id="openChatFromNotice" class="notice-open">فتح المحادثة</button><button type="button" id="closeTopNotification" class="notice-close" aria-label="إغلاق">×</button></div>
 <nav id="tabs"><button id="adminTab">إدارة السجن</button><button class="secondary" id="publicTab">المستلمون بالسجن</button><button class="secondary" id="prisonerTab">واجهة السجين</button></nav>
@@ -32,6 +35,9 @@
 <section id="resetBox" class="card hidden"><h2>تعيين كلمة مرور جديدة</h2><label>كلمة المرور الجديدة (8 أحرف على الأقل)</label><input id="resetPassword" type="password" minlength="8" autocomplete="new-password"><div class="row"><button id="resetBtn">حفظ كلمة المرور</button></div><p id="resetMsg" class="muted"></p></section>
 <section id="admin" class="hidden"><div class="row"><button class="secondary" id="settingsAdmin">إعدادات الحساب</button><button class="secondary" id="logoutAdmin">تسجيل الخروج</button></div>
 <div class="card"><h2>الأجهزة المتصلة بالتطبيق</h2><p class="muted">يعرض الأجهزة التي استخدمت رابط الإدارة أو رابط المستلمين خلال آخر 5 دقائق.</p><div id="deviceCounts" class="muted">جارٍ تحميل عدد الأجهزة...</div><div class="row"><button type="button" class="secondary" id="refreshDeviceCounts">تحديث العدد الآن</button></div></div>
+<div class="card"><h2>إدارة الإعلانات والشريط العلوي</h2><p class="muted">تحكم في كل إعلان بشكل مستقل. الإعلان المشترك يظهر للإدارة والمستلمين والسجناء، وإعلان الإدارة والمستلمين لا يظهر للسجناء.</p>
+<div class="ad-admin-box"><h3>إعلان الإدارة والمستلمين فقط</h3><label>نص الإعلان</label><textarea id="staffAdInput" maxlength="1000" placeholder="اكتب الإعلان الخاص بالإدارة والمستلمين..."></textarea><label><input type="checkbox" id="staffAdPublish"> نشر الإعلان</label><div class="row"><button type="button" id="saveStaffAd">حفظ الإعلان</button><button type="button" class="secondary" id="hideStaffAd">إخفاء</button><button type="button" class="danger" id="deleteStaffAd">حذف</button></div><p id="staffAdStatus" class="muted"></p></div>
+<div class="ad-admin-box"><h3>الإعلان المشترك للسجناء والجميع</h3><label>نص الإعلان</label><textarea id="sharedAdInput" maxlength="1000" placeholder="اكتب الإعلان الذي سيظهر للجميع..."></textarea><label><input type="checkbox" id="sharedAdPublish"> نشر الإعلان</label><div class="row"><button type="button" id="saveSharedAd">حفظ الإعلان</button><button type="button" class="secondary" id="hideSharedAd">إخفاء</button><button type="button" class="danger" id="deleteSharedAd">حذف</button></div><p id="sharedAdStatus" class="muted"></p></div></div>
 <div class="card"><h2>بيانات الزوجين</h2><button type="button" class="date-toggle" id="adminCoupleDateBtn">عرض حسب التاريخ</button><div id="adminCoupleDateView" class="date-view hidden"></div><div class="grid"><div><label>اسم الزوج</label><input id="husband"></div><div><label>رقم الزوج / رقم الملف</label><input id="fileNo"></div><div><label>اسم الزوجة</label><input id="wife"></div><div><label>حالة الطلب</label><select id="status"><option value="pending">قيد الانتظار</option><option value="accepted">مقبول</option><option value="rejected">مرفوض</option></select></div></div>
 <label>ملاحظات الإدارة (خاصة ولا تظهر للمستلمين)</label><textarea id="notes"></textarea><label><input id="couplePublished" type="checkbox"> نشر بيانات الزوجين للمستلمين</label><div class="row"><button id="saveCouple">حفظ البيانات</button></div><div id="adminArchiveAction"></div><div class="item"><h3>جدول بيانات الزوجين المحفوظة</h3><div id="adminCoupleTable"><p class="muted">لا توجد بيانات محفوظة حالياً.</p></div></div></div>
 <div class="card"><h2>أرشيف الطلبات</h2><p class="muted">الطلبات المؤرشفة لا تظهر في الواجهات الرئيسية، ويمكن إعادتها في أي وقت.</p><button type="button" class="date-toggle" id="adminArchiveToggle">إظهار ملفات الأرشيف</button><div id="adminArchivePanel" class="hidden"><div class="row"><button type="button" class="danger" id="deleteAllArchive">حذف الأرشيف بالكامل نهائياً</button></div><div id="adminArchiveList">لا توجد طلبات في الأرشيف.</div></div></div>
@@ -58,6 +64,7 @@ let editingRecipientAccountId=null,editingPrisonerAccountId=null;
 let adminRecipientSelectedDate='',publicRecipientSelectedDate='',adminCoupleSelectedDate='',publicCoupleSelectedDate='';
 let chatChannel=null,coupleChannel=null,chatMessages=[],audioContext=null,noticeTimer=null,chatLastSeenAt=0;
 let devicePresenceTimer=null;
+let announcements={staff:null,shared:null},announcementChannel=null;
 const days=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function msg(id,s){$(id).textContent=s||'';}
@@ -143,12 +150,56 @@ function showServicePanel(sectionId,index){
  if(sectionId==='admin'&&index===0)refreshDeviceCounts();
 }
 function showSharedChat(){hideAll();$('sharedTools').classList.remove('hidden');}
+function renderAnnouncementStrips(){
+ const staff=announcements.staff,shared=announcements.shared;
+ const canSeeStaff=['admin','recipient'].includes(role);
+ $('staffAdStrip').classList.toggle('hidden',!(canSeeStaff&&staff?.is_published&&staff?.content));
+ $('staffAdText').textContent=canSeeStaff&&staff?.is_published?(staff.content||''):'';
+ $('sharedAdStrip').classList.toggle('hidden',!(shared?.is_published&&shared?.content));
+ $('sharedAdText').textContent=shared?.is_published?(shared.content||''):'';
+}
+async function loadAnnouncements(){
+ const {data,error}=await db.from('app_announcements').select('*');
+ if(error){console.warn('Announcements:',error.message);return;}
+ announcements={staff:null,shared:null};
+ (data||[]).forEach(a=>{if(a.audience==='staff')announcements.staff=a;else if(a.audience==='shared')announcements.shared=a;});
+ if(role==='admin'){
+  $('staffAdInput').value=announcements.staff?.content||'';$('staffAdPublish').checked=!!announcements.staff?.is_published;
+  $('sharedAdInput').value=announcements.shared?.content||'';$('sharedAdPublish').checked=!!announcements.shared?.is_published;
+ }
+ renderAnnouncementStrips();
+}
+async function saveAnnouncement(audience,action){
+ if(role!=='admin')return;
+ const isStaff=audience==='staff',input=$(isStaff?'staffAdInput':'sharedAdInput'),publish=$(isStaff?'staffAdPublish':'sharedAdPublish'),status=isStaff?'staffAdStatus':'sharedAdStatus';
+ if(action==='delete'){
+  if(!confirm('هل تريد حذف هذا الإعلان نهائياً؟'))return;
+  const {error}=await db.from('app_announcements').delete().eq('audience',audience);
+  if(error){msg(status,'تعذر الحذف: '+error.message);return;}
+  msg(status,'تم حذف الإعلان.');
+ }else{
+  const content=input.value.trim();
+  if(action==='save'&&!content){msg(status,'اكتب نص الإعلان أولاً.');return;}
+  const payload={audience,content:action==='hide'?(announcements[audience]?.content||content):content,is_published:action==='hide'?false:publish.checked,updated_at:new Date().toISOString()};
+  const {error}=await db.from('app_announcements').upsert(payload,{onConflict:'audience'});
+  if(error){msg(status,'تعذر الحفظ: '+error.message+' — تأكد من تنفيذ ملف SQL الخاص بالإعلانات.');return;}
+  msg(status,action==='hide'?'تم إخفاء الإعلان.':'تم حفظ الإعلان بنجاح.');
+ }
+ await loadAnnouncements();
+}
+function startAnnouncementRealtime(){
+ if(announcementChannel)db.removeChannel(announcementChannel);
+ announcementChannel=db.channel('app-announcements-live').on('postgres_changes',{event:'*',schema:'public',table:'app_announcements'},()=>loadAnnouncements()).subscribe();
+}
+$('saveStaffAd').onclick=()=>saveAnnouncement('staff','save');$('hideStaffAd').onclick=()=>saveAnnouncement('staff','hide');$('deleteStaffAd').onclick=()=>saveAnnouncement('staff','delete');
+$('saveSharedAd').onclick=()=>saveAnnouncement('shared','save');$('hideSharedAd').onclick=()=>saveAnnouncement('shared','hide');$('deleteSharedAd').onclick=()=>saveAnnouncement('shared','delete');
+
 async function enterApp(){
  if(prisonerOnly){showLogin();return;}
  currentUser=(await db.auth.getUser()).data.user;if(!currentUser){showLogin();return;}
  role=await checkRole();if(!['admin','recipient'].includes(role)){await db.auth.signOut();throw new Error('هذا الحساب غير مخصص لإدارة السجن أو للمستلمين.');}
  if(recipientsOnly&&role!=='recipient'){await db.auth.signOut();throw new Error('هذا الرابط مخصص لحساب المستلمين فقط.');}
- await loadData();startDevicePresence();buildServiceNavigation('admin');buildServiceNavigation('public');$('headerSub').textContent=role==='admin'?'إدارة السجن':'واجهة المستلمين بالسجن';$('tabs').classList.toggle('hidden',recipientsOnly);if(role==='admin'){renderAdmin();populatePrisonerCouples();showServiceMenu('admin');loadRecipientPortalAccounts();loadPrisonerPortalAccounts();}else showServiceMenu('public');renderPublic();await startSharedRealtime();await loadChatMessages();await refreshPushGate();
+ await loadData();await loadAnnouncements();startAnnouncementRealtime();startDevicePresence();buildServiceNavigation('admin');buildServiceNavigation('public');$('headerSub').textContent=role==='admin'?'إدارة السجن':'واجهة المستلمين بالسجن';$('tabs').classList.toggle('hidden',recipientsOnly);if(role==='admin'){renderAdmin();populatePrisonerCouples();showServiceMenu('admin');loadRecipientPortalAccounts();loadPrisonerPortalAccounts();}else showServiceMenu('public');renderPublic();await startSharedRealtime();await loadChatMessages();await refreshPushGate();
 }
 $('adminTab').onclick=()=>{if(recipientsOnly)return;if(role==='admin')showServiceMenu('admin');else showLogin();};
 $('publicTab').onclick=()=>{if(role==='recipient'){showServiceMenu('public');renderPublic();}else showLogin();};
@@ -167,7 +218,7 @@ $('recipientLoginBtn').onclick=async()=>{
 $('loginBtn').onclick=async()=>{msg('loginMsg','جارٍ تسجيل الدخول...');const {error}=await db.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});if(error){msg('loginMsg',error.message);return;}try{await enterApp();}catch(e){msg('loginMsg',e.message);}};
 $('forgotBtn').onclick=async()=>{const email=$('loginEmail').value.trim();if(!email){msg('loginMsg','اكتب بريدك الإلكتروني أولاً.');return;}msg('loginMsg','جارٍ إرسال رابط الاستعادة...');const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname+(recipientsOnly?'?view=recipients&reset=1':'?reset=1')});msg('loginMsg',error?error.message:'إذا كان البريد مسجلاً، فستصلك رسالة لاستعادة كلمة المرور.');};
 $('resetBtn').onclick=async()=>{const p=$('resetPassword').value;if(p.length<8){msg('resetMsg','اجعل كلمة المرور 8 أحرف على الأقل.');return;}const {error}=await db.auth.updateUser({password:p});msg('resetMsg',error?error.message:'تم تحديث كلمة المرور. يمكنك تسجيل الدخول الآن.');if(!error){await db.auth.signOut();showLogin();}};
-async function logout(){if(devicePresenceTimer){clearInterval(devicePresenceTimer);devicePresenceTimer=null;}if(chatChannel)await db.removeChannel(chatChannel);if(coupleChannel)await db.removeChannel(coupleChannel);chatChannel=null;coupleChannel=null;await db.auth.signOut();currentUser=null;role=null;showLogin();}$('logoutAdmin').onclick=logout;$('logoutRecipient').onclick=logout;
+async function logout(){if(devicePresenceTimer){clearInterval(devicePresenceTimer);devicePresenceTimer=null;}if(chatChannel)await db.removeChannel(chatChannel);if(coupleChannel)await db.removeChannel(coupleChannel);if(announcementChannel)await db.removeChannel(announcementChannel);chatChannel=null;coupleChannel=null;announcementChannel=null;announcements={staff:null,shared:null};renderAnnouncementStrips();await db.auth.signOut();currentUser=null;role=null;showLogin();}$('logoutAdmin').onclick=logout;$('logoutRecipient').onclick=logout;
 function statusText(v){return({pending:'قيد الانتظار',accepted:'مقبول',rejected:'مرفوض'})[v]||v||'';}
 function formatTime(v){
  if(!v)return '';
@@ -530,8 +581,8 @@ window.deletePrisonerPortalAccount=async(id)=>{
  if(editingPrisonerAccountId===id)cancelPrisonerAccountEdit();await loadPrisonerPortalAccounts();alert('تم حذف حساب السجين فقط.');
 };
 $('prisonerTab').onclick=()=>{location.href=location.pathname+'?view=prisoner';};
-$('prisonerLoginBtn').onclick=async()=>{const name=$('prisonerLoginName').value.trim(),pin=$('prisonerLoginPin').value;if(!name||!pin){msg('prisonerLoginMsg','أدخل اسم الدخول والرمز السري.');return;}msg('prisonerLoginMsg','جارٍ التحقق...');const {data,error}=await db.rpc('prisoner_portal_login',{p_login_name:name,p_pin:pin});if(error||!data||data.ok!==true){msg('prisonerLoginMsg','بيانات الدخول غير صحيحة أو الحساب موقوف.');return;}window.__prisonerSession=data;hideAll();$('prisonerPortal').classList.remove('hidden');$('tabs').classList.add('hidden');$('headerSub').textContent='البيانات الخاصة بالسجين';const c=data.couple||{};$('prisonerOwnData').innerHTML='<p>اسم الزوج: <b>'+esc(c.husband_name)+'</b></p><p>رقم الملف: <b>'+esc(c.file_number)+'</b></p><p>اسم الزوجة: <b>'+esc(c.wife_name)+'</b></p><p>حالة الطلب: <b>'+esc(statusText(c.status))+'</b></p>';$('prisonerAvailability').innerHTML=(data.availability||[]).length?'<table><tr><th>التاريخ</th><th>من</th><th>إلى</th><th>الحالة</th></tr>'+(data.availability||[]).map(x=>'<tr><td>'+esc(x.slot_date)+'</td><td>'+esc(formatTime(x.start_time))+'</td><td>'+esc(formatTime(x.end_time))+'</td><td><b>'+(x.active?'متاح':'محجوز')+'</b></td></tr>').join('')+'</table>':'<p class="muted">لا توجد مواعيد مسجلة حالياً.</p>';};
-$('prisonerLogout').onclick=()=>{window.__prisonerSession=null;$('prisonerLoginPin').value='';showLogin();};
+$('prisonerLoginBtn').onclick=async()=>{const name=$('prisonerLoginName').value.trim(),pin=$('prisonerLoginPin').value;if(!name||!pin){msg('prisonerLoginMsg','أدخل اسم الدخول والرمز السري.');return;}msg('prisonerLoginMsg','جارٍ التحقق...');const {data,error}=await db.rpc('prisoner_portal_login',{p_login_name:name,p_pin:pin});if(error||!data||data.ok!==true){msg('prisonerLoginMsg','بيانات الدخول غير صحيحة أو الحساب موقوف.');return;}window.__prisonerSession=data;role='prisoner';await loadAnnouncements();startAnnouncementRealtime();hideAll();$('prisonerPortal').classList.remove('hidden');$('tabs').classList.add('hidden');$('headerSub').textContent='البيانات الخاصة بالسجين';const c=data.couple||{};$('prisonerOwnData').innerHTML='<p>اسم الزوج: <b>'+esc(c.husband_name)+'</b></p><p>رقم الملف: <b>'+esc(c.file_number)+'</b></p><p>اسم الزوجة: <b>'+esc(c.wife_name)+'</b></p><p>حالة الطلب: <b>'+esc(statusText(c.status))+'</b></p>';$('prisonerAvailability').innerHTML=(data.availability||[]).length?'<table><tr><th>التاريخ</th><th>من</th><th>إلى</th><th>الحالة</th></tr>'+(data.availability||[]).map(x=>'<tr><td>'+esc(x.slot_date)+'</td><td>'+esc(formatTime(x.start_time))+'</td><td>'+esc(formatTime(x.end_time))+'</td><td><b>'+(x.active?'متاح':'محجوز')+'</b></td></tr>').join('')+'</table>':'<p class="muted">لا توجد مواعيد مسجلة حالياً.</p>';};
+$('prisonerLogout').onclick=()=>{if(announcementChannel){db.removeChannel(announcementChannel);announcementChannel=null;}announcements={staff:null,shared:null};renderAnnouncementStrips();role=null;window.__prisonerSession=null;$('prisonerLoginPin').value='';showLogin();};
 db.auth.onAuthStateChange(async(event)=>{if(event==='PASSWORD_RECOVERY'){hideAll();$('resetBox').classList.remove('hidden');}});
 (async()=>{try{const {data:{session}}=await db.auth.getSession();if(session)await enterApp();else showLogin();}catch(e){showLogin();msg('loginMsg',e.message);}})();
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
