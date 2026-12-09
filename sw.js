@@ -1,5 +1,5 @@
 
-const CACHE='takhlia-v9-cache';
+const CACHE='takhlia-v8-cache';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 
 self.addEventListener('install',event=>{
