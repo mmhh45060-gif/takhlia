@@ -96,7 +96,11 @@ async function refreshDeviceCounts(){
  const {data,error}=await db.rpc('admin_get_device_counts');
  if(error){target.textContent='تعذر تحميل العدد. تأكد من تنفيذ ملف إعداد عدّ الأجهزة في قاعدة البيانات.';console.warn('Device counts:',error.message);return;}
  const d=data||{};
- target.innerHTML='<p>أجهزة الإدارة: <b>'+Number(d.admin_devices||0)+'</b></p><p>أجهزة المستلمين: <b>'+Number(d.recipient_devices||0)+'</b></p><p>الإجمالي النشط: <b>'+Number(d.total_devices||0)+'</b></p><small class="muted">يُعد الجهاز نشطاً إذا أرسل إشارة اتصال خلال آخر 5 دقائق.</small>';
+ const activeNames=Array.isArray(d.active_recipient_names)?d.active_recipient_names:[];
+ const namesHtml=activeNames.length
+  ? '<ul style="margin:8px 0;padding-right:22px">'+activeNames.map(x=>'<li style="margin:5px 0"><b>'+esc(x.login_name||'مستلم')+'</b> <span class="pill">نشط</span>'+(Number(x.devices||0)>1?' — '+Number(x.devices)+' أجهزة':'')+'</li>').join('')+'</ul>'
+  : '<p class="muted">لا يوجد مستلمون نشطون حالياً.</p>';
+ target.innerHTML='<p>أجهزة الإدارة: <b>'+Number(d.admin_devices||0)+'</b></p><p>أجهزة المستلمين: <b>'+Number(d.recipient_devices||0)+'</b></p><p>الإجمالي النشط: <b>'+Number(d.total_devices||0)+'</b></p><hr><p><b>أسماء المستلمين النشطين:</b></p>'+namesHtml+'<small class="muted">يُعد المستخدم نشطاً إذا أرسل إشارة اتصال خلال آخر 5 دقائق.</small>';
 }
 function startDevicePresence(){
  if(devicePresenceTimer)clearInterval(devicePresenceTimer);
