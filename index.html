@@ -35,8 +35,8 @@
 <div class="card"><h2>بيانات الزوجين</h2><button type="button" class="date-toggle" id="adminCoupleDateBtn">عرض حسب التاريخ</button><div id="adminCoupleDateView" class="date-view hidden"></div><div class="grid"><div><label>اسم الزوج</label><input id="husband"></div><div><label>رقم الزوج / رقم الملف</label><input id="fileNo"></div><div><label>اسم الزوجة</label><input id="wife"></div><div><label>حالة الطلب</label><select id="status"><option value="pending">قيد الانتظار</option><option value="accepted">مقبول</option><option value="rejected">مرفوض</option></select></div></div>
 <label>ملاحظات الإدارة (خاصة ولا تظهر للمستلمين)</label><textarea id="notes"></textarea><label><input id="couplePublished" type="checkbox"> نشر بيانات الزوجين للمستلمين</label><div class="row"><button id="saveCouple">حفظ البيانات</button></div><div id="adminArchiveAction"></div><div class="item"><h3>جدول بيانات الزوجين المحفوظة</h3><div id="adminCoupleTable"><p class="muted">لا توجد بيانات محفوظة حالياً.</p></div></div></div>
 <div class="card"><h2>أرشيف الطلبات</h2><p class="muted">الطلبات المؤرشفة لا تظهر في الواجهات الرئيسية، ويمكن إعادتها في أي وقت.</p><button type="button" class="date-toggle" id="adminArchiveToggle">إظهار ملفات الأرشيف</button><div id="adminArchivePanel" class="hidden"><div class="row"><button type="button" class="danger" id="deleteAllArchive">حذف الأرشيف بالكامل نهائياً</button></div><div id="adminArchiveList">لا توجد طلبات في الأرشيف.</div></div></div>
-<div class="card"><h2>حسابات السجناء</h2><p class="muted">أنشئ لكل سجين اسم دخول ورمزاً سرياً. اربط الحساب بملف الزوجين الخاص به.</p><label>ملف السجين</label><select id="prisonerCoupleSelect"><option value="">اختر ملف السجين</option></select><label>اسم الدخول للسجين</label><input id="prisonerAccountName" autocomplete="off"><label>رمز سري (8 أرقام أو أكثر)</label><input id="prisonerAccountPin" type="password" inputmode="numeric" minlength="8" autocomplete="new-password"><div class="row"><button id="savePrisonerAccount">إنشاء / تحديث الحساب</button></div><p id="prisonerAdminMsg" class="muted"></p><p class="muted">رابط واجهة السجين: <a href="?view=prisoner">فتح واجهة السجين</a></p></div>
-<div class="card"><h2>حسابات المستلمين</h2><p class="muted">أنشئ لكل مستلم اسم دخول ورمزاً سرياً. جميع الحسابات تشاهد البيانات المنشورة نفسها والمحادثة الجماعية.</p><label>اسم الدخول للمستلم</label><input id="recipientAccountName" autocomplete="off" placeholder="مثال: مستلم 1"><label>رمز سري (8 خانات أو أكثر)</label><input id="recipientAccountPin" type="password" minlength="8" autocomplete="new-password"><div class="row"><button type="button" id="saveRecipientAccount">إنشاء / تحديث الحساب</button></div><p id="recipientAccountMsg" class="muted"></p><div id="recipientAccountsList" class="muted">جارٍ تحميل الحسابات...</div><p class="muted">رابط دخول المستلمين: <a href="?view=recipients">فتح واجهة المستلمين</a></p></div>
+<div class="card"><h2>حسابات السجناء</h2><p class="muted">أنشئ لكل سجين اسم دخول ورمزاً سرياً. اربط الحساب بملف الزوجين الخاص به.</p><label>ملف السجين</label><select id="prisonerCoupleSelect"><option value="">اختر ملف السجين</option></select><label>اسم الدخول للسجين</label><input id="prisonerAccountName" autocomplete="off"><label>رمز سري (8 أرقام أو أكثر)</label><input id="prisonerAccountPin" type="password" inputmode="numeric" minlength="8" autocomplete="new-password"><div class="row"><button id="savePrisonerAccount">إنشاء / تحديث الحساب</button><button type="button" class="secondary hidden" id="cancelPrisonerEdit">إلغاء التعديل</button></div><p id="prisonerAdminMsg" class="muted"></p><div id="prisonerAccountsList" class="muted">جارٍ تحميل حسابات السجناء...</div><p class="muted">رابط واجهة السجين: <a href="?view=prisoner">فتح واجهة السجين</a></p></div>
+<div class="card"><h2>حسابات المستلمين</h2><p class="muted">أنشئ لكل مستلم اسم دخول ورمزاً سرياً. جميع الحسابات تشاهد البيانات المنشورة نفسها والمحادثة الجماعية.</p><label>اسم الدخول للمستلم</label><input id="recipientAccountName" autocomplete="off" placeholder="مثال: مستلم 1"><label>رمز سري (8 خانات أو أكثر)</label><input id="recipientAccountPin" type="password" minlength="8" autocomplete="new-password"><div class="row"><button type="button" id="saveRecipientAccount">إنشاء / تحديث الحساب</button><button type="button" class="secondary hidden" id="cancelRecipientEdit">إلغاء التعديل</button></div><p id="recipientAccountMsg" class="muted"></p><div id="recipientAccountsList" class="muted">جارٍ تحميل الحسابات...</div><p class="muted">رابط دخول المستلمين: <a href="?view=recipients">فتح واجهة المستلمين</a></p></div>
  <div class="card"><h2>جدول المستلمين الأسبوعي</h2><div class="grid"><div><label>اليوم</label><select id="weekday"><option value="0">السبت</option><option value="1">الأحد</option><option value="2">الاثنين</option><option value="3">الثلاثاء</option><option value="4">الأربعاء</option><option value="5">الخميس</option><option value="6">الجمعة</option></select></div><div><label>تاريخ الزيارة</label><input id="recipientDate" type="date"><small class="muted">اضغط هنا لاختيار التاريخ</small></div><div><label>وقت البداية</label><input id="recipientTime" type="time"></div><div><label>وقت النهاية</label><input id="recipientEndTime" type="time"></div><div><label>اسم المستلم</label><input id="recipientName"></div></div><label><input id="recipientPublished" type="checkbox" checked> نشر هذا الاسم</label><div class="row"><button id="addRecipient">إضافة مستلم</button></div><button type="button" class="date-toggle" id="adminRecipientsDateBtn">عرض حسب التاريخ</button><div id="recipientList" class="date-view hidden"></div></div>
 <div class="card"><h2>طلبات الخلوات حسب التاريخ</h2><div class="grid"><div><label>تاريخ الحجز</label><input id="bookingDate" type="date"><small class="muted">اضغط هنا لاختيار التاريخ</small></div><div><label>وقت البداية</label><input id="startTime" type="time"></div><div><label>وقت النهاية</label><input id="endTime" type="time"></div></div><label><input id="bookingActive" type="checkbox" checked> الموعد متاح ومنشور</label><div class="row"><button id="addBooking">إضافة موعد</button></div><div id="bookingList"></div></div></section>
 <section id="public" class="hidden"><div class="row"><button class="secondary" id="logoutRecipient">تسجيل الخروج</button></div><div class="card"><h2>بيانات الزوجين المنشورة</h2><button type="button" class="date-toggle" id="publicCoupleDateBtn">عرض حسب التاريخ</button><div id="publicCoupleDateView" class="date-view hidden"></div><div id="publicCouple" class="muted">لا توجد بيانات منشورة حالياً.</div></div><div class="card"><h2>جدول المستلمين الأسبوعي</h2><button type="button" class="date-toggle" id="publicRecipientsDateBtn">عرض حسب التاريخ</button><div id="publicRecipients" class="muted">لا توجد أسماء منشورة.</div></div><div class="card"><h2>المواعيد المنشورة</h2><div id="publicBookings" class="muted">لا توجد مواعيد منشورة.</div></div><div class="card"><h2>أرشيف الطلبات</h2><p class="muted">يمكنك إعادة الطلب إلى الواجهة إذا تمت أرشفته بالخطأ.</p><button type="button" class="date-toggle" id="publicArchiveToggle">إظهار ملفات الأرشيف</button><div id="publicArchivePanel" class="hidden"><div id="publicArchiveList">لا توجد طلبات في الأرشيف.</div></div></div></section>
@@ -54,6 +54,7 @@ const SUPABASE_KEY='sb_publishable_XFOgDLi8NSYmCkKCdJ3HeQ_87-rWSej';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id),params=new URLSearchParams(location.search),recipientsOnly=params.get('view')==='recipients',prisonerOnly=params.get('view')==='prisoner';
 let currentUser=null,role=null,coupleRow=null,archivedCouples=[],recipients=[],bookings=[],privateNoteId=null;
+let editingRecipientAccountId=null,editingPrisonerAccountId=null;
 let adminRecipientSelectedDate='',publicRecipientSelectedDate='',adminCoupleSelectedDate='',publicCoupleSelectedDate='';
 let chatChannel=null,coupleChannel=null,chatMessages=[],audioContext=null,noticeTimer=null,chatLastSeenAt=0;
 let devicePresenceTimer=null;
@@ -143,7 +144,7 @@ async function enterApp(){
  currentUser=(await db.auth.getUser()).data.user;if(!currentUser){showLogin();return;}
  role=await checkRole();if(!['admin','recipient'].includes(role)){await db.auth.signOut();throw new Error('هذا الحساب غير مخصص لإدارة السجن أو للمستلمين.');}
  if(recipientsOnly&&role!=='recipient'){await db.auth.signOut();throw new Error('هذا الرابط مخصص لحساب المستلمين فقط.');}
- await loadData();startDevicePresence();buildServiceNavigation('admin');buildServiceNavigation('public');$('headerSub').textContent=role==='admin'?'إدارة السجن':'واجهة المستلمين بالسجن';$('tabs').classList.toggle('hidden',recipientsOnly);if(role==='admin'){renderAdmin();populatePrisonerCouples();showServiceMenu('admin');loadRecipientPortalAccounts();}else showServiceMenu('public');renderPublic();await startSharedRealtime();await loadChatMessages();await refreshPushGate();
+ await loadData();startDevicePresence();buildServiceNavigation('admin');buildServiceNavigation('public');$('headerSub').textContent=role==='admin'?'إدارة السجن':'واجهة المستلمين بالسجن';$('tabs').classList.toggle('hidden',recipientsOnly);if(role==='admin'){renderAdmin();populatePrisonerCouples();showServiceMenu('admin');loadRecipientPortalAccounts();loadPrisonerPortalAccounts();}else showServiceMenu('public');renderPublic();await startSharedRealtime();await loadChatMessages();await refreshPushGate();
 }
 $('adminTab').onclick=()=>{if(recipientsOnly)return;if(role==='admin')showServiceMenu('admin');else showLogin();};
 $('publicTab').onclick=()=>{if(role==='recipient'){showServiceMenu('public');renderPublic();}else showLogin();};
@@ -452,18 +453,29 @@ async function loadRecipientPortalAccounts(){
  if(error){box.textContent='تعذر تحميل الحسابات: '+error.message;return;}
  const rows=data||[];
  if(!rows.length){box.innerHTML='<p class="muted">لا توجد حسابات مستلمين حتى الآن.</p>';return;}
- box.innerHTML='<div style="overflow-x:auto"><table><tr><th>اسم الدخول</th><th>الحالة</th><th>إجراء</th></tr>'+rows.map(x=>'<tr><td>'+esc(x.login_name)+'</td><td>'+(x.is_active?'نشط':'موقوف')+'</td><td><button type="button" class="secondary" onclick="toggleRecipientPortalAccount(\''+x.id+'\','+(x.is_active?'false':'true')+')">'+(x.is_active?'إيقاف':'تفعيل')+'</button></td></tr>').join('')+'</table></div>';
+ box.innerHTML='<div style="overflow-x:auto"><table><tr><th>اسم الدخول</th><th>الحالة</th><th>إجراءات</th></tr>'+rows.map(x=>'<tr><td>'+esc(x.login_name)+'</td><td>'+(x.is_active?'نشط':'موقوف')+'</td><td><div class="row"><button type="button" class="secondary" onclick="editRecipientPortalAccount(\''+x.id+'\',\''+encodeURIComponent(x.login_name).replace(/'/g,'%27')+'\')">تعديل</button><button type="button" class="danger" onclick="deleteRecipientPortalAccount(\''+x.id+'\')">حذف</button><button type="button" class="secondary" onclick="toggleRecipientPortalAccount(\''+x.id+'\','+(x.is_active?'false':'true')+')">'+(x.is_active?'إيقاف':'تفعيل')+'</button></div></td></tr>').join('')+'</table></div>';
 }
+function cancelRecipientAccountEdit(){editingRecipientAccountId=null;$('recipientAccountName').value='';$('recipientAccountPin').value='';$('saveRecipientAccount').textContent='إنشاء / تحديث الحساب';$('cancelRecipientEdit').classList.add('hidden');}
+window.editRecipientPortalAccount=(id,encodedName)=>{
+ editingRecipientAccountId=id;$('recipientAccountName').value=decodeURIComponent(encodedName);$('recipientAccountPin').value='';$('recipientAccountPin').placeholder='اتركه فارغاً للإبقاء على الرمز الحالي';$('saveRecipientAccount').textContent='حفظ التعديل';$('cancelRecipientEdit').classList.remove('hidden');$('recipientAccountName').scrollIntoView({behavior:'smooth',block:'center'});
+};
+$('cancelRecipientEdit').onclick=cancelRecipientAccountEdit;
 $('saveRecipientAccount').onclick=async()=>{
- if(role!=='admin')return;
+ if(role!=='admin'){msg('recipientAccountMsg','يجب تسجيل الدخول بحساب الإدارة.');return;}
  const name=$('recipientAccountName').value.trim(),pin=$('recipientAccountPin').value;
- if(!name||pin.length<8){msg('recipientAccountMsg','اكتب اسم الدخول ورمزاً سرياً من 8 خانات على الأقل.');return;}
+ if(!name||(!editingRecipientAccountId&&pin.length<8)||(pin&&pin.length<8)){msg('recipientAccountMsg','اكتب اسم الدخول، والرمز السري يجب أن يكون 8 خانات على الأقل.');return;}
  msg('recipientAccountMsg','جارٍ حفظ الحساب...');
- const {data,error}=await db.rpc('admin_upsert_recipient_portal',{p_login_name:name,p_pin:pin});
+ const {error}=editingRecipientAccountId
+  ? await db.rpc('admin_update_recipient_portal',{p_account_id:editingRecipientAccountId,p_login_name:name,p_pin:pin||null})
+  : await db.rpc('admin_upsert_recipient_portal',{p_login_name:name,p_pin:pin});
  if(error){msg('recipientAccountMsg','تعذر الحفظ: '+error.message);return;}
- $('recipientAccountName').value='';$('recipientAccountPin').value='';
- msg('recipientAccountMsg','تم إنشاء / تحديث حساب المستلم بنجاح.');
- await loadRecipientPortalAccounts();
+ cancelRecipientAccountEdit();msg('recipientAccountMsg','تم حفظ حساب المستلم بنجاح.');await loadRecipientPortalAccounts();
+};
+window.deleteRecipientPortalAccount=async(id)=>{
+ if(role!=='admin'||!confirm('هل تريد حذف حساب المستلم نهائياً؟ لن يؤثر ذلك على البيانات المنشورة.'))return;
+ const {error}=await db.rpc('admin_delete_recipient_portal',{p_account_id:id});
+ if(error){alert('تعذر حذف الحساب: '+error.message);return;}
+ if(editingRecipientAccountId===id)cancelRecipientAccountEdit();await loadRecipientPortalAccounts();alert('تم حذف حساب المستلم.');
 };
 window.toggleRecipientPortalAccount=async(id,active)=>{
  if(role!=='admin')return;
@@ -471,8 +483,36 @@ window.toggleRecipientPortalAccount=async(id,active)=>{
  if(error){alert('تعذر تحديث الحساب: '+error.message);return;}
  await loadRecipientPortalAccounts();
 };
-function populatePrisonerCouples(){const sel=$('prisonerCoupleSelect');if(!sel)return;const all=[...(coupleRow?[coupleRow]:[]),...archivedCouples];sel.innerHTML='<option value="">اختر ملف السجين</option>'+all.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.husband_name||'بدون اسم')+' — ملف '+esc(c.file_number||'—')+'</option>').join('');}
-$('savePrisonerAccount').onclick=async()=>{if(role!=='admin')return;const coupleId=$('prisonerCoupleSelect').value,name=$('prisonerAccountName').value.trim(),pin=$('prisonerAccountPin').value.trim();if(!coupleId||!name||pin.length<8){msg('prisonerAdminMsg','اختر ملفاً واكتب اسم الدخول ورمزاً سرياً من 8 خانات على الأقل.');return;}msg('prisonerAdminMsg','جارٍ حفظ الحساب...');const {data,error}=await db.rpc('admin_upsert_prisoner_portal',{p_couple_id:coupleId,p_login_name:name,p_pin:pin});msg('prisonerAdminMsg',error?'تعذر الحفظ: '+error.message:'تم إنشاء / تحديث حساب السجين بنجاح.');if(!error)$('prisonerAccountPin').value='';};
+async function loadPrisonerPortalAccounts(){
+ if(role!=='admin')return;const box=$('prisonerAccountsList');if(!box)return;
+ box.textContent='جارٍ تحميل حسابات السجناء...';
+ const {data,error}=await db.rpc('admin_list_prisoner_portal_accounts');
+ if(error){box.textContent='تعذر تحميل حسابات السجناء: '+error.message;return;}
+ const rows=data||[];if(!rows.length){box.innerHTML='<p class="muted">لا توجد حسابات سجناء حتى الآن.</p>';return;}
+ box.innerHTML='<div style="overflow-x:auto"><table><tr><th>اسم الدخول</th><th>ملف السجين</th><th>الحالة</th><th>إجراءات</th></tr>'+rows.map(x=>'<tr><td>'+esc(x.login_name)+'</td><td>'+esc(x.husband_name||'—')+' / '+esc(x.file_number||'—')+'</td><td>'+(x.enabled?'نشط':'موقوف')+'</td><td><div class="row"><button type="button" class="secondary" onclick="editPrisonerPortalAccount(\''+x.id+'\',\''+encodeURIComponent(x.login_name).replace(/'/g,'%27')+'\',\''+x.couple_id+'\')">تعديل</button><button type="button" class="danger" onclick="deletePrisonerPortalAccount(\''+x.id+'\')">حذف</button></div></td></tr>').join('')+'</table></div>';
+}
+function cancelPrisonerAccountEdit(){editingPrisonerAccountId=null;$('prisonerAccountName').value='';$('prisonerAccountPin').value='';$('prisonerCoupleSelect').value='';$('savePrisonerAccount').textContent='إنشاء / تحديث الحساب';$('cancelPrisonerEdit').classList.add('hidden');}
+window.editPrisonerPortalAccount=(id,encodedName,coupleId)=>{
+ editingPrisonerAccountId=id;$('prisonerAccountName').value=decodeURIComponent(encodedName);$('prisonerAccountPin').value='';$('prisonerAccountPin').placeholder='اتركه فارغاً للإبقاء على الرمز الحالي';$('prisonerCoupleSelect').value=coupleId;$('savePrisonerAccount').textContent='حفظ التعديل';$('cancelPrisonerEdit').classList.remove('hidden');$('prisonerAccountName').scrollIntoView({behavior:'smooth',block:'center'});
+};
+$('cancelPrisonerEdit').onclick=cancelPrisonerAccountEdit;
+$('savePrisonerAccount').onclick=async()=>{
+ if(role!=='admin'){msg('prisonerAdminMsg','يجب تسجيل الدخول بحساب الإدارة.');return;}
+ const coupleId=$('prisonerCoupleSelect').value,name=$('prisonerAccountName').value.trim(),pin=$('prisonerAccountPin').value.trim();
+ if(!coupleId||!name||(!editingPrisonerAccountId&&pin.length<8)||(pin&&pin.length<8)){msg('prisonerAdminMsg','اختر ملفاً واكتب اسم الدخول، والرمز السري يجب أن يكون 8 خانات على الأقل.');return;}
+ msg('prisonerAdminMsg','جارٍ حفظ الحساب...');
+ const {error}=editingPrisonerAccountId
+  ? await db.rpc('admin_update_prisoner_portal',{p_account_id:editingPrisonerAccountId,p_couple_id:coupleId,p_login_name:name,p_pin:pin||null})
+  : (await db.rpc('admin_upsert_prisoner_portal',{p_couple_id:coupleId,p_login_name:name,p_pin:pin}));
+ msg('prisonerAdminMsg',error?'تعذر الحفظ: '+error.message:'تم حفظ حساب السجين بنجاح.');
+ if(!error){cancelPrisonerAccountEdit();await loadPrisonerPortalAccounts();}
+};
+window.deletePrisonerPortalAccount=async(id)=>{
+ if(role!=='admin'||!confirm('هل تريد حذف حساب السجين نهائياً؟ لن يتم حذف ملف الزوجين أو بياناته.'))return;
+ const {error}=await db.rpc('admin_delete_prisoner_portal',{p_account_id:id});
+ if(error){alert('تعذر حذف الحساب: '+error.message);return;}
+ if(editingPrisonerAccountId===id)cancelPrisonerAccountEdit();await loadPrisonerPortalAccounts();alert('تم حذف حساب السجين فقط.');
+};
 $('prisonerTab').onclick=()=>{location.href=location.pathname+'?view=prisoner';};
 $('prisonerLoginBtn').onclick=async()=>{const name=$('prisonerLoginName').value.trim(),pin=$('prisonerLoginPin').value;if(!name||!pin){msg('prisonerLoginMsg','أدخل اسم الدخول والرمز السري.');return;}msg('prisonerLoginMsg','جارٍ التحقق...');const {data,error}=await db.rpc('prisoner_portal_login',{p_login_name:name,p_pin:pin});if(error||!data||data.ok!==true){msg('prisonerLoginMsg','بيانات الدخول غير صحيحة أو الحساب موقوف.');return;}window.__prisonerSession=data;hideAll();$('prisonerPortal').classList.remove('hidden');$('tabs').classList.add('hidden');$('headerSub').textContent='البيانات الخاصة بالسجين';const c=data.couple||{};$('prisonerOwnData').innerHTML='<p>اسم الزوج: <b>'+esc(c.husband_name)+'</b></p><p>رقم الملف: <b>'+esc(c.file_number)+'</b></p><p>اسم الزوجة: <b>'+esc(c.wife_name)+'</b></p><p>حالة الطلب: <b>'+esc(statusText(c.status))+'</b></p>';$('prisonerAvailability').innerHTML=(data.availability||[]).length?'<table><tr><th>التاريخ</th><th>من</th><th>إلى</th><th>الحالة</th></tr>'+(data.availability||[]).map(x=>'<tr><td>'+esc(x.slot_date)+'</td><td>'+esc(formatTime(x.start_time))+'</td><td>'+esc(formatTime(x.end_time))+'</td><td><b>'+(x.active?'متاح':'محجوز')+'</b></td></tr>').join('')+'</table>':'<p class="muted">لا توجد مواعيد مسجلة حالياً.</p>';};
 $('prisonerLogout').onclick=()=>{window.__prisonerSession=null;$('prisonerLoginPin').value='';showLogin();};
