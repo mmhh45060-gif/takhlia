@@ -43,7 +43,7 @@
 <div class="ad-admin-box"><h3>إعلان الإدارة والمستلمين فقط</h3><label>نص الإعلان</label><textarea id="staffAdInput" maxlength="1000" placeholder="اكتب الإعلان الخاص بالإدارة والمستلمين..."></textarea><label><input type="checkbox" id="staffAdPublish"> نشر الإعلان</label><div class="row"><button type="button" id="saveStaffAd">حفظ الإعلان</button><button type="button" class="secondary" id="hideStaffAd">إخفاء</button><button type="button" class="danger" id="deleteStaffAd">حذف</button></div><p id="staffAdStatus" class="muted"></p></div>
 <div class="ad-admin-box"><h3>الإعلان المشترك للسجناء والجميع</h3><label>نص الإعلان</label><textarea id="sharedAdInput" maxlength="1000" placeholder="اكتب الإعلان الذي سيظهر للجميع..."></textarea><label><input type="checkbox" id="sharedAdPublish"> نشر الإعلان</label><div class="row"><button type="button" id="saveSharedAd">حفظ الإعلان</button><button type="button" class="secondary" id="hideSharedAd">إخفاء</button><button type="button" class="danger" id="deleteSharedAd">حذف</button></div><p id="sharedAdStatus" class="muted"></p></div></div>
 <div class="card"><h2>بيانات الزوجين</h2><button type="button" class="date-toggle" id="adminCoupleDateBtn">عرض حسب التاريخ</button><div id="adminCoupleDateView" class="date-view hidden"></div><div class="grid"><div><label>اسم الزوج</label><input id="husband"></div><div><label>رقم الزوج / رقم الملف</label><input id="fileNo"></div><div><label>اسم الزوجة</label><input id="wife"></div><div><label>حالة الطلب</label><select id="status"><option value="pending">قيد الانتظار</option><option value="accepted">مقبول</option><option value="rejected">مرفوض</option></select></div></div>
-<label>ملاحظات الإدارة (خاصة ولا تظهر للمستلمين)</label><textarea id="notes"></textarea><label><input id="couplePublished" type="checkbox"> نشر بيانات الزوجين للمستلمين</label><div class="row"><button id="saveCouple">حفظ البيانات</button></div><div id="adminArchiveAction"></div><div class="item"><h3>جدول بيانات الزوجين المحفوظة</h3><div id="adminCoupleTable"><p class="muted">لا توجد بيانات محفوظة حالياً.</p></div></div></div>
+<h3 id="coupleFormTitle">إضافة طلب زوجين جديد</h3><div class="row"><button type="button" class="secondary" onclick="newCouple()">+ إضافة طلب جديد</button></div><label>ملاحظات الإدارة (خاصة ولا تظهر للمستلمين)</label><textarea id="notes"></textarea><label><input id="couplePublished" type="checkbox"> نشر بيانات الزوجين للمستلمين</label><div class="row"><button id="saveCouple">حفظ البيانات</button></div><div id="adminArchiveAction"></div><div class="item"><h3>جدول بيانات الزوجين المحفوظة</h3><div id="adminCoupleTable"><p class="muted">لا توجد بيانات محفوظة حالياً.</p></div></div></div>
 <div class="card"><h2>أرشيف الطلبات</h2><p class="muted">الطلبات المؤرشفة لا تظهر في الواجهات الرئيسية، ويمكن إعادتها في أي وقت.</p><button type="button" class="date-toggle" id="adminArchiveToggle">إظهار ملفات الأرشيف</button><div id="adminArchivePanel" class="hidden"><div class="row"><button type="button" class="danger" id="deleteAllArchive">حذف الأرشيف بالكامل نهائياً</button></div><div id="adminArchiveList">لا توجد طلبات في الأرشيف.</div></div></div>
 <div class="card"><h2>حسابات السجناء</h2><p class="muted">أنشئ لكل سجين اسم دخول ورمزاً سرياً. اربط الحساب بملف الزوجين الخاص به.</p><label>ملف السجين</label><select id="prisonerCoupleSelect"><option value="">اختر ملف السجين</option></select><label>اسم الدخول للسجين</label><input id="prisonerAccountName" autocomplete="off"><label>رمز سري (8 أرقام أو أكثر)</label><input id="prisonerAccountPin" type="password" inputmode="numeric" minlength="8" autocomplete="new-password"><div class="row"><button id="savePrisonerAccount">إنشاء / تحديث الحساب</button><button type="button" class="secondary hidden" id="cancelPrisonerEdit">إلغاء التعديل</button></div><p id="prisonerAdminMsg" class="muted"></p><div id="prisonerAccountsList" class="muted">جارٍ تحميل حسابات السجناء...</div><p class="muted">رابط واجهة السجين: <a href="?view=prisoner">فتح واجهة السجين</a></p></div>
 <div class="card"><h2>حسابات المستلمين</h2><p class="muted">أنشئ لكل مستلم اسم دخول ورمزاً سرياً. جميع الحسابات تشاهد البيانات المنشورة نفسها والمحادثة الجماعية.</p><label>اسم الدخول للمستلم</label><input id="recipientAccountName" autocomplete="off" placeholder="مثال: مستلم 1"><label>رمز سري (8 خانات أو أكثر)</label><input id="recipientAccountPin" type="password" minlength="8" autocomplete="new-password"><div class="row"><button type="button" id="saveRecipientAccount">إنشاء / تحديث الحساب</button><button type="button" class="secondary hidden" id="cancelRecipientEdit">إلغاء التعديل</button></div><p id="recipientAccountMsg" class="muted"></p><div id="recipientAccountsList" class="muted">جارٍ تحميل الحسابات...</div><p class="muted">رابط دخول المستلمين: <a href="?view=recipients">فتح واجهة المستلمين</a></p></div>
@@ -63,7 +63,7 @@ const SUPABASE_URL='https://nabuqqdlljaabhiyvssl.supabase.co';
 const SUPABASE_KEY='sb_publishable_XFOgDLi8NSYmCkKCdJ3HeQ_87-rWSej';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id),params=new URLSearchParams(location.search),recipientsOnly=params.get('view')==='recipients',prisonerOnly=params.get('view')==='prisoner';
-let currentUser=null,role=null,coupleRow=null,allCouples=[],archivedCouples=[],recipients=[],bookings=[],privateNoteId=null;
+let currentUser=null,role=null,coupleRow=null,allCouples=[],archivedCouples=[],recipients=[],bookings=[],privateNoteId=null,editingCoupleId=null;
 let editingRecipientAccountId=null,editingPrisonerAccountId=null,editingAdminAccountId=null;
 let isPrimaryOwner=false,operationNotificationAudience="admin_only";
 let adminRecipientSelectedDate='',publicRecipientSelectedDate='',adminCoupleSelectedDate='',publicCoupleSelectedDate='';
@@ -78,10 +78,10 @@ function showLogin(){hideAll();if(prisonerOnly){$('prisonerLogin').classList.rem
 async function checkRole(){const {data,error}=await db.rpc('current_app_role');if(error)throw error;return data;}
 async function loadData(){
  const c=await db.from('couples').select('*').order('created_at',{ascending:false});if(c.error)throw c.error;
- const coupleRows=c.data||[];allCouples=coupleRows;archivedCouples=coupleRows.filter(x=>!!x.archived);coupleRow=coupleRows.find(x=>!x.archived)||null;
+ const coupleRows=c.data||[];allCouples=coupleRows;archivedCouples=coupleRows.filter(x=>!!x.is_archived);coupleRow=coupleRows.find(x=>!x.is_archived)||null;if(!editingCoupleId&&coupleRow)editingCoupleId=coupleRow.id;
  if(role==='admin'){
   privateNoteId=null;$('notes').value='';
-  if(coupleRow){const n=await db.from('couple_private_notes').select('*').eq('couple_id',coupleRow.id).maybeSingle();if(n.error)throw n.error;privateNoteId=n.data?.id||null;$('notes').value=n.data?.note||'';}
+  if(editingCoupleId){const selected=coupleRows.find(x=>x.id===editingCoupleId);if(selected){const n=await db.from('couple_private_notes').select('*').eq('couple_id',selected.id).maybeSingle();if(n.error)throw n.error;privateNoteId=n.data?.id||null;$('notes').value=n.data?.note||'';}}else{$('notes').value='';}
  }
  const r=await db.from('weekly_recipients').select('*').order('weekday').order('start_time');if(r.error)throw r.error;recipients=r.data||[];
  const b=await db.from('booking_slots').select('*').order('slot_date').order('start_time');if(b.error)throw b.error;bookings=b.data||[];
@@ -296,14 +296,12 @@ function coupleDateLabel(c){
  return /^\d{4}-\d{2}-\d{2}$/.test(iso)?iso:'بدون تاريخ';
 }
 function renderCoupleDateView(targetId,selectedDate){
- const c=coupleRow,target=$(targetId);if(!target)return;
+ const target=$(targetId);if(!target)return;
  const isPublic=targetId==='publicCoupleDateView';
  if(selectedDate===undefined)selectedDate=isPublic?publicCoupleSelectedDate:adminCoupleSelectedDate;
  else if(isPublic)publicCoupleSelectedDate=selectedDate;else adminCoupleSelectedDate=selectedDate;
- const visible=!!c&&(!isPublic||!!c.published),date=c?coupleDateLabel(c):'';
- const match=visible&&(!selectedDate||selectedDate===date);
- target.innerHTML='<label>اختر التاريخ</label><input type="date" id="'+targetId+'Picker" value="'+esc(selectedDate)+'" onchange="setCoupleDateFilter(\''+targetId+'\',this.value)"><div class="muted">اضغط هنا لاختيار التاريخ</div><button type="button" class="secondary" onclick="setCoupleDateFilter(\''+targetId+'\',\'\')">عرض الكل</button>'+
- (match?'<section class="item"><h3>'+esc(dateGroupTitle(date))+'</h3><p>اسم الزوج: <b>'+esc(c.husband_name)+'</b></p><p>رقم الملف: '+esc(c.file_number)+'</p><p>اسم الزوجة: <b>'+esc(c.wife_name)+'</b></p><p>حالة الطلب: '+esc(statusText(c.status))+'</p></section>':('<p class="muted">'+(visible?'لا توجد بيانات في التاريخ المحدد.':'لا توجد بيانات زوجين منشورة.')+'</p>'));
+ const rows=allCouples.filter(c=>!c.is_archived&&(!isPublic||!!c.published)&&(!selectedDate||coupleDateLabel(c)===selectedDate));
+ target.innerHTML='<label>اختر التاريخ</label><input type="date" id="'+targetId+'Picker" value="'+esc(selectedDate)+'" onchange="setCoupleDateFilter(\''+targetId+'\',this.value)"><button type="button" class="secondary" onclick="setCoupleDateFilter(\''+targetId+'\',\'\')">عرض الكل</button>'+(rows.length?rows.map(c=>'<section class="item"><h3>'+esc(dateGroupTitle(coupleDateLabel(c)))+'</h3><p>اسم الزوج: <b>'+esc(c.husband_name)+'</b></p><p>رقم الملف: '+esc(c.file_number)+'</p><p>اسم الزوجة: <b>'+esc(c.wife_name)+'</b></p><p>حالة الطلب: '+esc(statusText(c.status))+'</p></section>').join(''):'<p class="muted">لا توجد طلبات في التاريخ المحدد.</p>');
 }
 window.setCoupleDateFilter=(targetId,value)=>{renderCoupleDateView(targetId,value||'');};
 function filterRecipientDate(which,value){
@@ -313,15 +311,16 @@ function filterRecipientDate(which,value){
 }
 function renderAdminCoupleTable(){
  const target=$('adminCoupleTable');if(!target)return;
- const c=coupleRow;
- if(!c){target.innerHTML='<p class="muted">لا توجد بيانات زوجين نشطة محفوظة حالياً.</p>';return;}
- const arrived=c.wife_arrived?'حضرت الزوجة ✓':'لم يتم تسجيل الحضور';
- target.innerHTML='<div style="overflow-x:auto"><table><thead><tr><th>اسم الزوج</th><th>رقم الملف</th><th>اسم الزوجة</th><th>حالة الطلب</th><th>النشر</th><th>الحضور</th><th>إجراء</th></tr></thead><tbody><tr><td>'+esc(c.husband_name)+'</td><td>'+esc(c.file_number)+'</td><td>'+esc(c.wife_name)+'</td><td>'+esc(statusText(c.status))+'</td><td>'+(c.published?'منشور':'غير منشور')+'</td><td>'+arrived+'</td><td><button type="button" class="danger" onclick="deleteCouple(\''+c.id+'\')">حذف</button></td></tr></tbody></table></div><p class="muted">تاريخ الحفظ: '+esc(coupleDateLabel(c))+'</p>';
+ const rows=allCouples.filter(c=>!c.is_archived);
+ if(!rows.length){target.innerHTML='<p class="muted">لا توجد طلبات نشطة. اضغط إضافة طلب جديد للبدء.</p>';return;}
+ target.innerHTML='<div style="overflow-x:auto"><table><thead><tr><th>اسم الزوج</th><th>رقم الملف</th><th>اسم الزوجة</th><th>تاريخ الطلب</th><th>الحالة</th><th>النشر</th><th>الحضور</th><th>إجراءات</th></tr></thead><tbody>'+rows.map(c=>'<tr><td>'+esc(c.husband_name)+'</td><td>'+esc(c.file_number)+'</td><td>'+esc(c.wife_name)+'</td><td>'+esc(coupleDateLabel(c))+'</td><td>'+esc(statusText(c.status))+'</td><td>'+(c.published?'منشور':'غير منشور')+'</td><td>'+(c.wife_arrived?'حضرت':'لم تحضر')+'</td><td><button type="button" onclick="editCouple(\''+c.id+'\')">تعديل</button> <button type="button" class="secondary" onclick="archiveCouple(\''+c.id+'\',true)">أرشفة</button> <button type="button" class="danger" onclick="deleteCouple(\''+c.id+'\')">حذف</button></td></tr>').join('')+'</tbody></table></div>';
 }
+window.editCouple=async id=>{const c=allCouples.find(x=>x.id===id);if(!c)return;editingCoupleId=id;coupleRow=c;$('husband').value=c.husband_name||'';$('fileNo').value=c.file_number||'';$('wife').value=c.wife_name||'';$('status').value=c.status||'pending';$('couplePublished').checked=!!c.published;privateNoteId=null;$('notes').value='';const n=await db.from('couple_private_notes').select('*').eq('couple_id',id).maybeSingle();if(n.error){alert(n.error.message);return;}privateNoteId=n.data?.id||null;$('notes').value=n.data?.note||'';$('coupleFormTitle').textContent='تعديل طلب الزوجين';$('saveCouple').textContent='حفظ التعديلات';$('husband').scrollIntoView({behavior:'smooth',block:'center'});};
+window.newCouple=()=>{editingCoupleId=null;coupleRow=null;privateNoteId=null;$('husband').value='';$('fileNo').value='';$('wife').value='';$('status').value='pending';$('couplePublished').checked=false;$('notes').value='';$('coupleFormTitle').textContent='إضافة طلب زوجين جديد';$('saveCouple').textContent='حفظ الطلب الجديد';};
 function renderAdmin(){
- const c=coupleRow;
- if(c){$('husband').value=c.husband_name||'';$('fileNo').value=c.file_number||'';$('wife').value=c.wife_name||'';$('status').value=c.status||'pending';$('couplePublished').checked=!!c.published;}else{$('husband').value='';$('fileNo').value='';$('wife').value='';$('status').value='pending';$('couplePublished').checked=false;}
- $('adminArchiveAction').innerHTML=c&&c.wife_arrived?'<div class="notice">تم تسجيل حضور الزوجة. يمكنك نقل الطلب إلى الأرشيف.</div><button type="button" class="secondary" onclick="archiveCouple(\''+c.id+'\',true)">إضافة الطلب إلى الأرشيف</button>':'';
+ const c=editingCoupleId?allCouples.find(x=>x.id===editingCoupleId):null;
+ if(!editingCoupleId){$('husband').value='';$('fileNo').value='';$('wife').value='';$('status').value='pending';$('couplePublished').checked=false;$('notes').value='';}
+ $('adminArchiveAction').innerHTML='';
  const adminDate=adminRecipientSelectedDate;
  const adminFiltered=adminDate?recipients.filter(x=>dateOnly(x.visit_date)===adminDate):recipients;
  const recipientGroups=groupByDate(adminFiltered,'visit_date');
@@ -329,21 +328,17 @@ function renderAdmin(){
  const bookingGroups=groupByDate(bookings,'slot_date');
  $('bookingList').innerHTML=bookingGroups.length?bookingGroups.map(([date,items])=>'<section class="item"><h3>'+esc(dateGroupTitle(date))+'</h3>'+items.map(x=>'<div class="item"><b>'+esc(x.slot_date)+'</b><div class="muted">'+esc(formatTime(x.start_time))+' – '+esc(formatTime(x.end_time))+'</div><label><input type="checkbox" '+(x.active?'checked':'')+' onchange="toggleBooking(\''+x.id+'\',this.checked)"> متاح ومنشور</label><button class="danger" onclick="deleteBooking(\''+x.id+'\')">حذف</button></div>').join('')+'</section>').join(''):'<p class="muted">لا توجد طلبات خلوة.</p>'; renderArchive('adminArchiveList');renderAdminCoupleTable();
 }
-window.toggleWifeArrived=async()=>{
- if(role!=='recipient'||!coupleRow?.id)return;
- const next=!coupleRow.wife_arrived;
- const {error}=await db.rpc('set_wife_arrived',{p_arrived:next});
+window.toggleWifeArrived=async(id)=>{
+ if(role!=='recipient'||!id)return;
+ const c=allCouples.find(x=>x.id===id);if(!c)return;
+ if(allCouples.filter(x=>!x.is_archived&&x.published).length>1){alert('تسجيل الحضور لكل طلب يحتاج تحديث إجراء قاعدة البيانات ليقبل رقم الطلب. لم يتم تغيير الحضور لتجنب تسجيله على طلب آخر.');return;}
+ const next=!c.wife_arrived;const {error}=await db.rpc('set_wife_arrived',{p_arrived:next});
  if(error){alert('تعذر تحديث حضور الزوجة: '+error.message);return;}
- coupleRow.wife_arrived=next;renderPublic();
+ c.wife_arrived=next;renderPublic();
 };
 function renderPublic(){
- const c=coupleRow;
- if(c&&c.published){
-  const arrival=c.wife_arrived?'حضرت الزوجة ✓':'لم يتم تسجيل حضور الزوجة';
-  const action=role==='recipient'?'<button class="secondary" style="margin-right:8px" onclick="toggleWifeArrived()">'+(c.wife_arrived?'إلغاء علامة الحضور':'تسجيل حضور الزوجة ✓')+'</button>':'';
-  const archiveAction=c.wife_arrived?'<div class="archive-actions"><button class="secondary" onclick="archiveCouple(\''+c.id+'\',true)">إضافة الطلب إلى الأرشيف</button></div>':'';
-  $('publicCouple').innerHTML='<p>اسم الزوج: <b>'+esc(c.husband_name)+'</b></p><p>رقم الملف: '+esc(c.file_number)+'</p><p>اسم الزوجة: <b>'+esc(c.wife_name)+'</b> '+action+'</p><p class="muted">'+arrival+'</p><p>حالة الطلب: '+esc(statusText(c.status))+'</p>'+archiveAction;
- }else $('publicCouple').textContent='لا توجد بيانات منشورة حالياً.';
+ const published=allCouples.filter(c=>!c.is_archived&&c.published);
+ $('publicCouple').innerHTML=published.length?published.map(c=>'<section class="item"><p>اسم الزوج: <b>'+esc(c.husband_name)+'</b></p><p>رقم الملف: '+esc(c.file_number)+'</p><p>اسم الزوجة: <b>'+esc(c.wife_name)+'</b></p><p class="muted">'+(c.wife_arrived?'حضرت الزوجة ✓':'لم يتم تسجيل حضور الزوجة')+'</p><p>حالة الطلب: '+esc(statusText(c.status))+'</p>'+(role==='recipient'?'<button class="secondary" onclick="toggleWifeArrived(\''+c.id+'\')">'+(c.wife_arrived?'إلغاء علامة الحضور':'تسجيل حضور الزوجة ✓')+'</button>':'')+'</section>').join(''):'لا توجد بيانات منشورة حالياً.';
  const publicDate=publicRecipientSelectedDate;
  const publicFiltered=recipients.filter(x=>x.published&&(!publicDate||dateOnly(x.visit_date)===publicDate));
  const recipientGroups=groupByDate(publicFiltered,'visit_date');
@@ -578,7 +573,7 @@ $('adminCoupleDateBtn').onclick=()=>toggleDateView('adminCoupleDateBtn','adminCo
 $('publicCoupleDateBtn').onclick=()=>toggleDateView('publicCoupleDateBtn','publicCoupleDateView',()=>renderCoupleDateView('publicCoupleDateView'));
 $('adminRecipientsDateBtn').onclick=()=>toggleDateView('adminRecipientsDateBtn','recipientList',renderAdmin);
 $('publicRecipientsDateBtn').onclick=()=>toggleDateView('publicRecipientsDateBtn','publicRecipients',renderPublic);
-$('saveCouple').onclick=async()=>{const payload={husband_name:$('husband').value.trim(),file_number:$('fileNo').value.trim(),wife_name:$('wife').value.trim(),status:$('status').value,published:$('couplePublished').checked};const q=coupleRow?await db.from('couples').update(payload).eq('id',coupleRow.id).select().single():await db.from('couples').insert(payload).select().single();if(q.error){alert(q.error.message);return;}coupleRow=q.data;const note=$('notes').value.trim();if(privateNoteId){const n=await db.from('couple_private_notes').update({note}).eq('id',privateNoteId);if(n.error)alert('تعذر حفظ الملاحظة: '+n.error.message);}else if(note){const n=await db.from('couple_private_notes').insert({couple_id:coupleRow.id,note}).select().single();if(n.error)alert('تعذر حفظ الملاحظة: '+n.error.message);else privateNoteId=n.data.id;}alert('تم حفظ البيانات بنجاح');renderAdmin();renderPublic();};
+$('saveCouple').onclick=async()=>{const payload={husband_name:$('husband').value.trim(),file_number:$('fileNo').value.trim(),wife_name:$('wife').value.trim(),status:$('status').value,published:$('couplePublished').checked};if(!payload.husband_name||!payload.file_number||!payload.wife_name){alert('أدخل اسم الزوج ورقم الملف واسم الزوجة.');return;}const q=editingCoupleId?await db.from('couples').update(payload).eq('id',editingCoupleId).select().single():await db.from('couples').insert(payload).select().single();if(q.error){alert(q.error.message);return;}coupleRow=q.data;const note=$('notes').value.trim();if(privateNoteId){const n=await db.from('couple_private_notes').update({note}).eq('id',privateNoteId);if(n.error)alert('تعذر حفظ الملاحظة: '+n.error.message);}else if(note){const n=await db.from('couple_private_notes').insert({couple_id:coupleRow.id,note}).select().single();if(n.error)alert('تعذر حفظ الملاحظة: '+n.error.message);else privateNoteId=n.data.id;}editingCoupleId=coupleRow.id;await loadData();alert('تم حفظ الطلب بنجاح');renderAdmin();renderPublic();};
 $('addRecipient').onclick=async()=>{const name=$('recipientName').value.trim(),start=$('recipientTime').value,end=$('recipientEndTime').value;if(!name||!start||!end){alert('أدخل الاسم ووقت البداية والنهاية');return;}const {error}=await db.from('weekly_recipients').insert({weekday:Number($('weekday').value),recipient_name:name,visit_date:$('recipientDate').value||null,start_time:start,end_time:end,published:$('recipientPublished').checked});if(error){alert(error.message);return;}await loadData();renderAdmin();renderPublic();$('recipientName').value='';};
 $('addBooking').onclick=async()=>{const d=$('bookingDate').value,s=$('startTime').value,e=$('endTime').value;if(!d||!s||!e||e<=s){alert('أدخل تاريخاً ووقتاً صحيحاً');return;}const {error}=await db.from('booking_slots').insert({slot_date:d,start_time:s,end_time:e,active:$('bookingActive').checked});if(error){alert(error.message);return;}await loadData();renderAdmin();renderPublic();};
 window.toggleRecipient=async(id,v)=>{const {error}=await db.from('weekly_recipients').update({published:v}).eq('id',id);if(error)alert(error.message);await loadData();renderAdmin();renderPublic();};
@@ -656,7 +651,7 @@ function populatePrisonerCouples(){
  const select=$('prisonerCoupleSelect');
  if(!select)return;
  const current=select.value;
- const active=(allCouples||[]).filter(c=>!c.archived);
+ const active=(allCouples||[]).filter(c=>!c.is_archived);
  select.innerHTML='<option value="">اختر ملف السجين</option>'+active.map(c=>{
   const label=[c.husband_name||'بدون اسم',c.file_number?'رقم الملف: '+c.file_number:'',c.wife_name?'الزوجة: '+c.wife_name:''].filter(Boolean).join(' — ');
   return '<option value="'+esc(c.id)+'">'+esc(label)+'</option>';
