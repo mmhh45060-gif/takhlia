@@ -1,5 +1,5 @@
 
-const CACHE='takhlia-v12-cache';
+const CACHE='takhlia-v14-cache';
 
 const FILES=[
  './',
